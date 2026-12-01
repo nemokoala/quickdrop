@@ -31,11 +31,24 @@ NemoDrop은 로그인 없이 파일이나 텍스트를 빠르게 공유하는 �
 - 다국어 UI: 한국어와 영어 지원
 - 운영 로그: 프로덕션 환경에서 Discord Webhook으로 업로드/다운로드 로그 전송 가능
 
+## 디자인 시스템
+
+서비스 이름의 "네모"를 시각 언어로 삼아, 모눈 배경·숫자 하나당 네모 한 칸·뷰파인더 모서리로 화면을 구성했습니다.
+색·글자·반경·그림자·움직임은 모두 `reference → system → component` 3계층 CSS 변수 토큰으로 정의하고 Tailwind CSS 4 `@theme` 에 연결했습니다.
+Tailwind 에 드러나는 이름은 shadcn/ui 와 같아서(`bg-primary`, `text-muted-foreground`, `rounded-md`, `text-sm`) shadcn 컴포넌트를 그대로 들여와도 이 토큰으로 그려집니다.
+Tailwind 기본 팔레트를 비워서 토큰 밖의 클래스는 만들어지지 않고, 라이트·다크 테마는 system 계층에서만 갈라집니다.
+비워 두는 것만으로 못 막는 임의 값(`bg-[#…]`, `text-[13px]`)과 원시 토큰 직접 참조는 ESLint 규칙이 막습니다.
+이 규칙은 Claude Code 수정 직후, `npm run lint`, 배포 CI 세 곳에서 돕니다.
+
+- 토큰 파일: [`styles/tokens/`](./styles/tokens)
+- 강제 규칙: [`eslint-rules/design-tokens.mjs`](./eslint-rules/design-tokens.mjs)
+- 설계와 규칙: [`docs/design-tokens.md`](./docs/design-tokens.md)
+
 ## 기술 스택
 
 - Framework: Next.js 16 App Router
 - Language: TypeScript, React 19
-- Styling: Tailwind CSS 4, Radix UI 기반 UI 컴포넌트, lucide-react 아이콘
+- Styling: Tailwind CSS 4 + 3계층 디자인 토큰(ref → sys → comp, shadcn 이름 호환), Radix UI 기반 UI 컴포넌트, lucide-react 아이콘, next-themes 라이트·다크 테마
 - Data fetching: TanStack Query
 - Database: SQLite, Prisma 7, better-sqlite3 adapter
 - File handling: Busboy multipart streaming, 로컬 파일시스템 저장

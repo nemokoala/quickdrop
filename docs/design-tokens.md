@@ -1,0 +1,274 @@
+# NemoDrop 디자인 토큰
+
+NemoDrop 의 화면은 모두 디자인 토큰으로만 그린다. 색·반경·그림자·글자 크기·움직임은 CSS 변수로 정의하고,
+Tailwind CSS 4 의 `@theme` 으로 유틸리티 이름에 연결한다. 컴포넌트 코드에는 `#2a55e0` 같은 값이 없다.
+
+Tailwind 에 드러나는 이름은 **shadcn/ui 와 같다**(`bg-primary`, `text-muted-foreground`, `rounded-md`, `text-sm`).
+그래서 shadcn 컴포넌트를 들여와도 고칠 것 없이 이 프로젝트의 토큰으로 그려진다.
+
+## 콘셉트 — 네모(Nemo)
+
+서비스 이름의 "네모"를 시각 언어로 삼았다.
+
+| 모티프 | 쓰인 곳 |
+| --- | --- |
+| **모눈종이** (`bg-grid`) | 모든 화면 상단 배경 |
+| **네모 칸 하나 = 숫자 하나** (`CodeCells`, `InputOTPSlot`) | 공유 코드 표시·입력, 404 |
+| **뷰파인더 모서리** (`corner-frame`) | 업로드 드롭존, QR 코드 |
+| **머리카락 선 격자** | 홈의 기능 소개 2×2 |
+| **확장자 타일** (`FileTypeTile`) | 업로드·다운로드 파일 목록 |
+| **앱 아이콘** — 모눈 위 문서 한 장 + 보내기(↑ cobalt)·받기(↓ mint) 화살표. 앱의 공유하기·가져오기 탭과 같은 방향 | [`app/icon.svg`](../app/icon.svg) (파비콘·헤더 로고), [`app/apple-icon.png`](../app/apple-icon.png) (iOS, 꽉 찬 사각형) |
+
+브랜드 색은 기존 앱 아이콘의 그라디언트(청록 → 파랑 → 남색)에서 가져왔다.
+파랑(Cobalt)은 주요 행동 하나에만(`primary`), 청록(Mint)은 완료·성공에만(`success`) 쓴다.
+
+## 3계층 구조
+
+```mermaid
+flowchart LR
+  ref["Reference<br/><code>--ref-*</code><br/>원시 값"]
+  sys["System<br/><code>--sys-*</code><br/>역할 · 테마"]
+  comp["Component<br/><code>--comp-*</code><br/>컴포넌트 치수"]
+  tw["Tailwind @theme<br/>shadcn 이름<br/><code>bg-primary</code> · <code>text-sm</code>"]
+  ui["컴포넌트"]
+
+  ref --> sys --> comp
+  sys --> tw --> ui
+  comp --> ui
+```
+
+| 계층 | 접두어 | 이름이 말하는 것 | 예 | 파일 |
+| --- | --- | --- | --- | --- |
+| Reference | `--ref-` | 어떤 **값**인가 | `--ref-cobalt-600`, `--ref-radius-10` | [`styles/tokens/reference.css`](../styles/tokens/reference.css) |
+| System | `--sys-` | 무엇에 **쓰는가** | `--sys-color-primary`, `--sys-radius-control` | [`styles/tokens/system.css`](../styles/tokens/system.css) |
+| Component | `--comp-` | 어느 **컴포넌트**의 치수인가 | `--comp-code-cell-size`, `--comp-control-h-md` | [`styles/tokens/component.css`](../styles/tokens/component.css) |
+
+규칙은 하나다. **아래 계층만 참조한다.** 컴포넌트는 `--ref-*` 를 직접 쓰지 않고(lint 가 막는다), 테마는 System 계층에서만 갈라진다.
+그래서 다크 모드를 추가할 때 컴포넌트 코드는 한 줄도 바뀌지 않았다.
+
+## 이름 짓는 법
+
+- **색은 shadcn 이름이 곧 역할 이름이다.** `--sys-color-primary` ↔ `bg-primary` 처럼 System 토큰과 Tailwind 이름이 같다.
+- **짝 이름도 shadcn 방식으로 짓는다.**
+  - `X` 위에 얹는 글자: `X-foreground` (`bg-primary text-primary-foreground`)
+  - 옅은 배경과 그 위 글자: `X-soft`, `X-soft-foreground` (`bg-success-soft text-success-soft-foreground`)
+  - 눌렀을 때 진해지는 색: `X-hover`
+- **`accent` 는 브랜드 색이 아니다.** shadcn 관례대로 hover 때 깔리는 옅은 면이다. 브랜드 파랑은 `primary` 다.
+  imagen 등 다른 shadcn 프로젝트와 뜻이 같다.
+- **크기는 역할 이름을 System 에, 표준 단계 이름을 Tailwind 에 둔다.** `--sys-text-label` 은 `text-sm`,
+  `--sys-radius-control` 은 `rounded-md` 로 연결한다. 역할은 [`system.css`](../styles/tokens/system.css) 와 아래 표에 남는다.
+
+## System 토큰
+
+### 색
+
+★ 는 shadcn 기본에 없어 이 프로젝트에서 더한 이름이다.
+
+| 토큰 (`--sys-color-*`) | Tailwind | 라이트 | 다크 | 용도 |
+| --- | --- | --- | --- | --- |
+| `background` | `bg-background` | ink-50 | ink-1000 | 페이지 바탕 |
+| `foreground` | `text-foreground` (`card-`·`popover-`·`accent-`·`secondary-foreground` 도 이 값) | ink-950 | ink-50 | 본문 |
+| `card` | `bg-card` | ink-0 | ink-925 | 패널·타일 |
+| `popover` | `bg-popover` | ink-0 | ink-900 | 대화상자·토스트 |
+| `muted` | `bg-muted`, `bg-secondary` | ink-50 | ink-950 | 우묵한 면(입력칸, 트랙), 보조 버튼 |
+| `muted-foreground` | `text-muted-foreground` | ink-600 | ink-400 | 보조 설명 |
+| `subtle-foreground` ★ | `text-subtle-foreground` | ink-500 | ink-500 | 캡션·비활성 |
+| `accent` | `bg-accent` | ink-100 | ink-850 | hover 면 |
+| `border` | `border-border`, `border-input` | ink-200 | ink-800 | 기본 테두리 |
+| `border-subtle` ★ / `border-strong` ★ | `border-border-subtle` / `-strong` | ink-150 / 300 | ink-850 / 700 | 구분선 / 강조 테두리 |
+| `primary` (`-hover` ★) | `bg-primary` | cobalt-600 | cobalt-500 | 주요 행동 |
+| `primary-foreground` | `text-primary-foreground` | ink-0 | ink-0 | primary 위 글자 |
+| `primary-soft` ★ (`-hover`) | `bg-primary-soft` | cobalt-50 | cobalt-500 16% | 선택·강조 배경 |
+| `primary-soft-foreground` ★ | `text-primary-soft-foreground` | cobalt-700 | cobalt-300 | soft 배경 위 글자, 본문 속 링크 |
+| `destructive` (`-foreground`, `-hover` ★) | `bg-destructive` | coral-600 | coral-400 | 삭제·만료·오류 |
+| `destructive-soft` ★ (`-foreground`) | `bg-destructive-soft` | coral-50 | coral-500 14% | 오류 배지·안내 |
+| `success` ★ (`-soft`, `-soft-foreground`) | `text-success` … | mint-600 | mint-400 | 완료 |
+| `warning` ★ (`-soft`) | `text-warning` … | amber-600 | amber-400 | 주의 |
+| `inverse` ★ (`-foreground`) | `bg-inverse` | ink-900 | ink-50 | 사진 위 닫기 버튼 |
+| `ring` | `ring-ring` | cobalt-500 | cobalt-400 | 키보드 포커스 |
+| `grid` | (`bg-grid` 내부) | ink-500 13% | ink-400 8% | 모눈 선 |
+
+색 값은 모두 **OKLCH** 다. 단계마다 명도(L)가 고르게 오르도록 맞춰 두어서, 같은 단계 번호면 색상이 달라도 밝기가 비슷하다.
+
+### 글자 (Pretendard Variable · Geist Mono)
+
+| Tailwind | 역할 토큰 | 크기 | 행간 | 용도 |
+| --- | --- | --- | --- | --- |
+| `text-display` ★ | `--sys-text-display` | 36 → 56px (`clamp`) | 1.08 | 히어로 제목, 404 |
+| `text-xl` | `--sys-text-title` | 22px | 1.3 | 페이지 제목 |
+| `text-lg` | `--sys-text-heading` | 17px | 1.4 | 카드 제목 |
+| `text-base` | `--sys-text-body` | 15px | 1.6 | 본문 |
+| `text-sm` | `--sys-text-label` | 13px | 1.4 | 버튼·라벨 |
+| `text-xs` | `--sys-text-caption` | 12px | 1.45 | 보조 정보 |
+| `text-2xs` ★ | `--sys-text-micro` | 10px | 1.2 | 확장자 타일 |
+
+- 이름은 Tailwind 단계만 빌리고 값은 이 프로젝트 토큰이다. Tailwind 기본값(`text-sm` 14px, `text-base` 16px)과 조금 다르다.
+- `text-2xl` 이상은 연결하지 않았다. 쓰면 아무 크기도 나오지 않고 lint 가 막는다.
+- 숫자(공유 코드, 용량, 남은 시간)는 `font-mono` + `tabular-nums` 로 자릿수를 맞춘다.
+
+### 반경 · 그림자 · 움직임
+
+| Tailwind | 역할 토큰 | 값 · 쓰는 곳 |
+| --- | --- | --- |
+| `rounded-xs` / `rounded-sm` | `--sys-radius-xs` / `sm` | 4px / 6px |
+| `rounded-md` | `--sys-radius-control` | 10px — 버튼, 입력칸, 코드 칸 |
+| `rounded-lg` | `--sys-radius-tile` | 12px — 아이콘 타일 |
+| `rounded-xl` | `--sys-radius-panel` | 16px — 패널 |
+| `rounded-full` | (Tailwind 고정값) | 알약·원 |
+| `shadow-xs` | `--sys-shadow-xs` | 버튼·타일 |
+| `shadow-sm` | `--sys-shadow-raised` | 패널 |
+| `shadow-md` · `shadow-lg` | `--sys-shadow-overlay` | 팝오버(md)·대화상자(lg). shadcn 이 두 이름을 나눠 쓰므로 둘 다 연결했다 |
+| `shadow-brand` ★ | `--sys-shadow-brand` | 주요 버튼의 파란 그림자 |
+| `duration-(--sys-motion-*)` | `fast` · `base` · `slow` | 120 · 200 · 320ms |
+| `ease-standard` ★ · `ease-emphasized` ★ | `--sys-ease-*` | out-quart · 살짝 튀는 spring |
+
+- 그림자는 다크에서 위쪽 안쪽 하이라이트 + 더 짙은 그림자로 바뀐다.
+- `shadow-brand` 를 `shadow-primary` 로 짓지 않은 이유: Tailwind 4 에서 `shadow-<색 이름>` 은 그림자 **색** 유틸리티로도 읽혀서 헷갈린다.
+- `prefers-reduced-motion: reduce` 이면 `--sys-motion-*` 가 모두 `0ms` 가 된다. 컴포넌트마다 따로 처리하지 않는다.
+
+## Component 토큰
+
+| 토큰 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| `--comp-control-h-sm` / `md` / `lg` | 32 / 40 / 48px | 버튼·입력 높이 |
+| `--comp-panel-padding` | 20px → 24px (≥640px) | 패널 안쪽 여백 |
+| `--comp-code-cell-size` | `clamp(2rem, 9.5vw, 3.25rem)` | 코드 한 칸 — 320px 폰에서도 6칸이 한 줄에 들어간다 |
+| `--comp-code-cell-font` | `clamp(1.125rem, 4.4vw, 1.625rem)` | 코드 숫자 |
+| `--comp-corner-length` / `-active` | 18px / 32px | 뷰파인더 모서리 길이 (hover 시 늘어남) |
+| `--comp-dropzone-min-h` | 192px → 216px | 드롭존 높이 |
+| `--comp-icon-tile` / `-sm` | 40 / 32px | 아이콘·확장자 타일 |
+| `--comp-status-dot` / `-radius` | 8px / 2px | 히어로 배지의 "작동 중" 네모 점 |
+| `--comp-grid-cell` | 40px → 48px | 배경 모눈 한 칸 |
+| `--comp-qr-size` | 136px | QR 코드 |
+
+마크업에서는 Tailwind 4 의 CSS 변수 문법으로 쓴다.
+
+```tsx
+<div className="size-(--comp-code-cell-size) rounded-(--comp-code-cell-radius) text-(length:--comp-code-cell-font)" />
+```
+
+## 시그니처 유틸리티
+
+[`app/globals.css`](../app/globals.css) 에 `@utility` 로 정의했다.
+
+- **`bg-grid`** — 두 개의 `linear-gradient` 로 그린 모눈. 선 색은 `--sys-color-grid`, 칸 크기는 `--comp-grid-cell`.
+- **`corner-frame`** — `background-image` 8장으로 네 모서리의 ㄱ자만 그린다. DOM 요소를 늘리지 않는다.
+  상태는 바깥에서 변수만 바꿔 표현한다.
+
+  ```tsx
+  // 평소엔 회색 18px, hover 면 파랑 32px, 파일을 끌어오면 변 길이의 절반까지
+  "corner-frame hover:[--corner-color:var(--sys-color-primary)] hover:[--corner-length:var(--comp-corner-length-active)]
+   data-[dragging=true]:[--corner-length:50%]"
+  ```
+
+  `background-size` 에 transition 을 걸어 두어 모서리가 늘어나는 움직임이 생긴다.
+
+## shadcn 컴포넌트 들여오기
+
+`npx shadcn@latest add <컴포넌트>` 로 받은 코드는 대부분 그대로 이 토큰으로 그려진다.
+`bg-popover`, `text-muted-foreground`, `border-input`, `ring-ring`, `rounded-md`, `shadow-md`, `text-sm` 이 모두 연결돼 있다.
+
+받은 뒤 확인할 것:
+
+- **고정 색**: shadcn 이 `text-white` 같은 값을 쓰면 lint 가 막는다. 짝 토큰(`text-destructive-foreground` 등)으로 바꾼다.
+- **`dark:` 변형**: shadcn 의 `dark:bg-input/30` 같은 변형은 값이 토큰이라 lint 는 통과한다. 이 프로젝트는 다크도 토큰이 맡으므로
+  화면을 보고 필요 없으면 지운다.
+- **높이**: shadcn 은 `h-9` 같은 Tailwind 간격을 쓴다. 다른 컨트롤과 맞추려면 `h-(--comp-control-h-md)` 로 바꾼다.
+- **CSS 변수 추가**: sidebar·chart 처럼 자체 색 변수를 가진 컴포넌트는 CLI 가 `globals.css` 에 변수를 더할 수 있다. diff 를 확인하고
+  `system.css` 로 옮긴다.
+
+## 지키는 규칙
+
+1. **토큰 밖의 값은 클래스가 만들어지지 않는다.** `globals.css` 의 `@theme` 에서 Tailwind 기본 팔레트·반경·그림자·글자 크기를
+   `initial` 로 비우고, 쓸 이름만 토큰으로 다시 연결했다. `bg-blue-500`, `rounded-2xl`, `text-3xl` 은 아무 스타일도 내지 않는다.
+   비워 두는 것만으로 못 막는 것은 lint 가 막는다. 아래 [강제](#강제-규칙-하나-세-곳) 참고.
+2. **새 토큰은 아래에서 위로 추가한다.** 필요한 원시 값이 없으면 `reference.css` → 역할 이름을 `system.css` (라이트·다크 둘 다) →
+   Tailwind 이름이 필요하면 `globals.css` 의 `@theme inline`. 색 이름은 위 [이름 짓는 법](#이름-짓는-법)을 따른다.
+3. **표준에 없는 크기·그림자·움직임 이름을 더하면 [`lib/utils.ts`](../lib/utils.ts) 에도 적는다.** `tailwind-merge` 는 CSS 를 읽지 못한다.
+   `text-sm`·`rounded-md` 같은 표준 단계는 원래 알지만, `text-display` 는 알려 주지 않으면 색으로 오인해 `text-foreground` 와
+   충돌한다고 보고 지워 버린다.
+4. **테마는 `next-themes` 가 `<html class="dark">` 를 붙이는 것으로 끝난다.** 컴포넌트에 `dark:` 변형은 아이콘 전환 한 곳에만 있다.
+
+## 강제: 규칙 하나, 세 곳
+
+테마를 비워 두면 `bg-blue-500` 은 "오류 없이 아무 색도 안 나는" 클래스가 된다. 화면이 조용히 깨지고, 임의 값(`bg-[#1677ff]`,
+`text-[13px]`)이나 원시 토큰 직접 참조(`bg-(--ref-cobalt-600)`)는 비워 두는 것과 상관없이 그대로 동작한다.
+그래서 ESLint 규칙 하나([`eslint-rules/design-tokens.mjs`](../eslint-rules/design-tokens.mjs))로 이름을 짚어 준다.
+
+| 단계 | 언제 | 하는 일 | 위치 |
+| --- | --- | --- | --- |
+| 1. Claude Code 훅 | 파일을 고친 직후 | 방금 고친 파일만 토큰 규칙으로 검사해 위반을 Claude 에게 돌려준다. 0.5초 안팎 | `.claude/settings.json` 의 `PostToolUse` → [`.claude/hooks/check-design-tokens.mjs`](../.claude/hooks/check-design-tokens.mjs) |
+| 2. `npm run lint` | 개발 중 | 전체 ESLint 에 같은 규칙이 들어 있다 | [`eslint.config.mjs`](../eslint.config.mjs) |
+| 3. CI | `main` 푸시 → 배포 | 빌드 전에 lint 가 실패하면 배포를 멈춘다 | `.github/workflows/deploy.yml` 의 `Lint` |
+
+- 적용 범위는 `app/`, `components/`, `providers/` 의 `.ts`·`.tsx` 이고, Prisma 가 만든 `app/generated/` 는 뺀다.
+- 기본 `no-restricted-syntax` 에 셀렉터를 넘기는 방식이라 새 의존성이 없다. 클래스 문자열은 JSX 속성·`cn()`·`cva()`·상수 모두
+  문자열 리터럴이나 템플릿 조각이라 `Literal` 과 `TemplateElement` 두 노드만 본다.
+- 훅은 수정을 되돌리지 않는다(PostToolUse). 검사 자체가 실패하면(파싱 오류 등) 조용히 넘기고 lint·CI 에 맡긴다.
+- 훅은 quickdrop 폴더를 루트로 연 Claude Code 세션에서만 켜진다(`.claude/settings.json` 이 그 루트에서 읽힌다).
+- pre-commit 훅은 두지 않았다. husky·lint-staged 의존성이 늘어나는 데 비해 CI 가 마지막에 같은 규칙으로 막는다.
+
+### 잡는 것
+
+| 종류 | 예 |
+| --- | --- |
+| Tailwind 팔레트 색 (변형·투명도 포함, `white`·`black` 포함) | `bg-blue-500`, `hover:bg-red-500/30`, `dark:text-emerald-400`, `text-white` |
+| 토큰에 연결하지 않은 크기 단계 | `text-3xl`, `md:text-2xl`, `rounded-2xl`, `rounded-t-3xl`, `shadow-xl`, `shadow-2xs` |
+| 임의 색 값 | `bg-[#1677ff]`, `text-[oklch(…)]` |
+| 임의 글자 크기·반경·그림자 | `text-[13px]`, `text-[length:0.8rem]`, `rounded-[7px]`, `shadow-[0_1px_2px_…]` |
+| 원시 토큰 직접 참조 (`style` 문자열 포함) | `bg-(--ref-cobalt-600)`, `style={{ color: "var(--ref-ink-500)" }}` |
+
+### 잡지 않는 것
+
+| 예 | 이유 |
+| --- | --- |
+| `text-2xs`~`text-xl`, `text-display`, `rounded-xs`~`rounded-xl`, `shadow-xs`~`shadow-lg`, `shadow-brand` | 토큰으로 연결한 이름이다 |
+| `rounded-full`, `shadow-none`, `bg-transparent`, `text-current` | 테마와 무관한 고정 값이다 |
+| `drop-shadow-xl`, `inset-shadow-sm` | 비우지 않은 다른 테마 값이다. `shadow-xl` 과 헷갈리지 않게 앞에 `-` 가 붙으면 보지 않는다 |
+| `rounded-[calc(var(--comp-control-radius)-3px)]` | 토큰을 참조한다 (안쪽 반경 = 바깥 반경 − 여백) |
+| `max-h-[85vh]`, `tracking-[0.14em]`, `grid-cols-[…]` | 색·글자 크기·반경·그림자가 아니다 |
+
+### 확인한 것
+
+- 일부러 위반을 넣은 파일로 위 "잡는 것"이 모두 오류로 잡히고 "잡지 않는 것"은 0건인 것을 확인했다(이름 변경 전 19건, 변경 후 12건).
+- 훅: 위반 파일은 종료 코드 2와 위반 목록, 깨끗한 파일·`lib/`·다른 프로젝트 파일은 0으로 끝났다. 세션 루트가 상위 폴더여도 동작한다.
+- 규칙을 켜자 기존 코드에서 2곳이 걸렸고 토큰으로 바꿨다.
+  - 헤더 로고 `rounded-[7px]` → `rounded-sm`. 아이콘 SVG 의 모서리(512px 중 112px)를 28px 로 줄이면 6.1px 라 6px 토큰이 더 가깝다.
+  - 히어로 배지 점 `size-2 rounded-[2px]` → `--comp-status-dot` 토큰.
+- CI 의 `Lint` 단계는 로컬 `npm run lint` 통과로만 확인했다. 실제 GitHub Actions 실행은 다음 푸시 때 처음 돈다.
+
+## 이름 바꾼 기록 — 자체 이름 → shadcn 이름
+
+처음에는 `canvas`·`surface`·`fg`·`line`·`accent`(파랑) 같은 자체 이름과 `text-label`·`rounded-tile`·`shadow-raised` 같은 역할
+클래스를 썼다. 계층 구조는 그대로 두고, Tailwind 에 드러나는 이름만 shadcn·Tailwind 표준으로 바꿨다.
+
+**왜 바꿨나**
+
+- shadcn 컴포넌트를 받을 때마다 `bg-primary`, `text-muted-foreground`, `rounded-md`, `text-sm` 을 전부 다시 써야 했다.
+- 같은 개발자의 다른 프로젝트(imagen, shadcn 이름)와 `accent` 의 뜻이 반대였다(그쪽은 hover 회색, 여기는 브랜드 파랑).
+- 자체 크기 이름은 `tailwind-merge` 에 하나하나 등록해야 했고, 빠뜨리면 클래스가 조용히 사라졌다.
+
+**무엇이 바뀌었나** (값은 그대로)
+
+| 예전 | 지금 |
+| --- | --- |
+| `canvas` · `surface` · `surface-overlay` · `surface-sunken` · `surface-hover` | `background` · `card` · `popover` · `muted` · `accent` |
+| `fg` · `fg-muted` · `fg-subtle` | `foreground` · `muted-foreground` · `subtle-foreground` |
+| `line` · `line-subtle` · `line-strong` | `border` · `border-subtle` · `border-strong` |
+| `accent` · `on-accent` · `accent-soft` · `accent-strong` | `primary` · `primary-foreground` · `primary-soft` · `primary-soft-foreground` |
+| `danger` · `danger-soft` · `danger-strong` | `destructive` · `destructive-soft` · `destructive-soft-foreground` (버튼 hover 는 `destructive-hover`) |
+| `focus` | `ring` |
+| `text-micro` · `caption` · `label` · `body` · `heading` · `title` | `text-2xs` · `xs` · `sm` · `base` · `lg` · `xl` |
+| `rounded-tile` · `rounded-pill` | `rounded-lg` · `rounded-full` |
+| `shadow-raised` · `shadow-overlay` · `shadow-accent` | `shadow-sm` · `shadow-lg` · `shadow-brand` |
+
+**회귀 확인**
+
+- 바꾸기 전에 화면 9가지 상태(홈 보내기·텍스트·받기 탭, 파일 고른 뒤, 공유 결과, 다운로드, 코드 없음, 404, 약관)를 라이트·다크로 열어
+  모든 요소의 계산된 스타일 19가지(색·테두리색·그림자·반경·글자 크기·행간·자간·굵기·배경 이미지 등, `::before`·`::after` 포함)를 저장했다.
+- 바꾼 뒤 같은 상태를 다시 열어 비교했다. 차이는 한 가지였다.
+  - `rounded-pill`(9999px) → `rounded-full`(Tailwind 고정값 `calc(infinity * 1px)`). 둘 다 완전히 둥근 모서리라 화면은 같다.
+- 업로드 기록 목록의 구분선 색이 달라 보인 1건은 이름 탓이 아니었다. 비교하는 사이 기록이 1개 → 2개로 늘어
+  같은 위치의 항목이 마지막 항목에서 중간 항목이 됐다.
+- 확인하지 못한 것: hover·focus·드래그 중 같은 상호작용 상태는 계산값 비교에 넣지 않았다. 클래스 이름은 스크립트로 한 번에 바꿨고,
+  예전 이름이 남지 않은 것은 검색으로 확인했다.
