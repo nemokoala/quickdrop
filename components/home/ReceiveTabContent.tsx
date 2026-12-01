@@ -3,7 +3,12 @@
 import { useTranslations } from "next-intl";
 import CodeInput from "@/components/shared/CodeInput";
 
-export default function ReceiveTabContent() {
+interface ReceiveTabContentProps {
+  /** 탭이 보이는 동안 true. 미리 그려 둔 채 숨겨 두므로, 보일 때만 코드 입력칸에 포커스를 준다. */
+  active: boolean;
+}
+
+export default function ReceiveTabContent({ active }: ReceiveTabContentProps) {
   const t = useTranslations("Receive");
 
   return (
@@ -14,7 +19,7 @@ export default function ReceiveTabContent() {
           {t("description")}
         </p>
       </div>
-      <CodeInput autoFocus />
+      <CodeInput autoFocus={active} />
     </div>
   );
 }

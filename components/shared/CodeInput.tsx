@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 interface CodeInputProps {
   className?: string;
+  /** true 가 되는 순간 입력칸에 포커스를 준다(처음부터 true 면 그릴 때). */
   autoFocus?: boolean;
 }
 
@@ -27,6 +28,17 @@ export default function CodeInput({
   const locale = useLocale();
   const t = useTranslations("CodeInput");
   const isComplete = code.length === 6;
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // HTML autoFocus 는 처음 그릴 때만 동작한다. 숨겨 둔 탭이 나중에 보일 때도 포커스를 주려고 직접 맞춘다.
+  // 탭은 마우스를 누르는 순간 바뀌고, 그 뒤 브라우저가 누른 탭 버튼으로 포커스를 옮기므로 한 프레임 미룬다.
+  useEffect(() => {
+    if (!autoFocus) return;
+    const frame = requestAnimationFrame(() =>
+      formRef.current?.querySelector("input")?.focus(),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [autoFocus]);
 
   const handleGo = (event?: FormEvent) => {
     event?.preventDefault();
@@ -37,14 +49,14 @@ export default function CodeInput({
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleGo}
-      className={cn("flex flex-col items-center gap-5", className)}
+      className={cn("flex flex-col items-center gap-7", className)}
     >
       <InputOTP
         maxLength={6}
         value={code}
         onChange={setCode}
-        autoFocus={autoFocus}
         pattern={REGEXP_ONLY_DIGITS}
         inputMode="numeric"
         containerClassName="justify-center"

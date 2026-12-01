@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import HomeFeatures from "@/components/home/HomeFeatures";
@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function HomePage() {
   const t = useTranslations("Home");
+  const [tab, setTab] = useState("send");
 
   return (
     <PageShell
@@ -30,7 +31,8 @@ export default function HomePage() {
           </Suspense>
 
           <Tabs
-            defaultValue="send"
+            value={tab}
+            onValueChange={setTab}
             className="gap-0 rounded-(--comp-panel-radius) border border-border bg-card shadow-sm"
           >
             <div className="border-b border-border-subtle p-2">
@@ -46,13 +48,30 @@ export default function HomePage() {
               </TabsList>
             </div>
 
-            <TabsContent value="send" className="p-(--comp-panel-padding)">
-              <SendTabContent />
-            </TabsContent>
+            {/* 두 탭 내용을 한 칸에 겹쳐 둔다. 안 보이는 쪽도 자리는 지켜서, 탭을 바꿔도
+                카드 높이가 둘 중 큰 쪽에 맞춰진 채 그대로다(아래 내용이 들썩이지 않는다).
+                숨길 때는 visibility 대신 opacity-0 + inert 를 쓴다. 안쪽 탭의 밑줄처럼 스스로 visible 을
+                거는 요소가 비쳐 나오지 않고, inert 가 포커스·클릭·스크린 리더에서 뺀다.
+                transition-none: 들어올 때 붙는 duration 이 숨김 해제까지 늦추지 않게 한다. */}
+            <div className="grid">
+              <TabsContent
+                value="send"
+                forceMount
+                inert={tab !== "send"}
+                className="p-(--comp-panel-padding) transition-none [grid-area:1/1] data-[state=inactive]:pointer-events-none data-[state=inactive]:opacity-0"
+              >
+                <SendTabContent />
+              </TabsContent>
 
-            <TabsContent value="receive" className="p-(--comp-panel-padding)">
-              <ReceiveTabContent />
-            </TabsContent>
+              <TabsContent
+                value="receive"
+                forceMount
+                inert={tab !== "receive"}
+                className="flex flex-col justify-center p-(--comp-panel-padding) transition-none [grid-area:1/1] data-[state=inactive]:pointer-events-none data-[state=inactive]:opacity-0"
+              >
+                <ReceiveTabContent active={tab === "receive"} />
+              </TabsContent>
+            </div>
           </Tabs>
 
           <UploadHistory />
