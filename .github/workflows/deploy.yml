@@ -18,6 +18,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # 디자인 토큰 규칙(eslint-rules/design-tokens.mjs)을 포함한다. 실패하면 배포하지 않는다.
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
 
