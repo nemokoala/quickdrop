@@ -1,17 +1,25 @@
-import { Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans_KR } from "next/font/google";
 import { headers } from "next/headers";
 import { Suspense } from "react";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import QueryProviders from "@/providers/QueryProviders";
 import "./globals.css";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// 한글·영문이 한 가족인 IBM Plex. Inter(Pretendard 의 영문)·Geist 처럼 흔한 템플릿 글꼴을 피한다.
+// 한글 글리프는 unicode-range 조각으로 나뉘어 화면에 나온 글자만 내려받는다.
+const plexSans = IBM_Plex_Sans_KR({
+  variable: "--font-plex-sans",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
+  display: "swap",
 });
 
-const PRETENDARD_CSS =
-  "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export default async function RootLayout({
   children,
@@ -21,12 +29,14 @@ export default async function RootLayout({
   const locale = (await headers()).get("x-next-intl-locale") ?? "ko";
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
-        <link rel="stylesheet" href={PRETENDARD_CSS} />
-      </head>
-      <body className={`${geistMono.variable} antialiased overflow-x-hidden`}>
+    // 글꼴 변수는 <html> 에 둔다. 토큰(--ref-font-*)이 :root 에서 이 변수를 읽기 때문에
+    // <body> 에 두면 :root 에서는 정의되지 않은 변수가 되어 토큰 전체가 무효가 된다.
+    <html
+      lang={locale}
+      className={`${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased overflow-x-hidden">
         <QueryProviders>{children}</QueryProviders>
         <Suspense fallback={null}>
           <GoogleAnalytics measurementId={process.env.NEXT_PUBLIC_GA_ID} />

@@ -62,7 +62,7 @@ export default function ShareResult({ result, onReset }: ShareResultProps) {
 
       {/* 공유 코드 */}
       <div className="flex flex-col items-center gap-4 rounded-lg bg-muted px-4 py-6 ring-1 ring-border-subtle ring-inset">
-        <p className="text-xs font-semibold tracking-[0.14em] text-subtle-foreground uppercase">
+        <p className="text-xs font-semibold text-subtle-foreground">
           {tSend("shareCode")}
         </p>
         <CodeCells code={result.code} />

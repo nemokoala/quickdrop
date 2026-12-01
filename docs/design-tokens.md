@@ -8,19 +8,28 @@ Tailwind 에 드러나는 이름은 **shadcn/ui 와 같다**(`bg-primary`, `text
 
 ## 콘셉트 — 네모(Nemo)
 
-서비스 이름의 "네모"를 시각 언어로 삼았다.
+서비스 이름의 "네모"를 시각 언어로 삼았다. 다만 장식은 기능이 있는 곳에만 둔다.
 
 | 모티프 | 쓰인 곳 |
 | --- | --- |
-| **모눈종이** (`bg-grid`) | 모든 화면 상단 배경 |
 | **네모 칸 하나 = 숫자 하나** (`CodeCells`, `InputOTPSlot`) | 공유 코드 표시·입력, 404 |
 | **뷰파인더 모서리** (`corner-frame`) | 업로드 드롭존, QR 코드 |
-| **머리카락 선 격자** | 홈의 기능 소개 2×2 |
 | **확장자 타일** (`FileTypeTile`) | 업로드·다운로드 파일 목록 |
 | **앱 아이콘** — 모눈 위 문서 한 장 + 보내기(↑ cobalt)·받기(↓ mint) 화살표. 앱의 공유하기·가져오기 탭과 같은 방향 | [`app/icon.svg`](../app/icon.svg) (파비콘·헤더 로고), [`app/apple-icon.png`](../app/apple-icon.png) (iOS, 꽉 찬 사각형) |
 
 브랜드 색은 기존 앱 아이콘의 그라디언트(청록 → 파랑 → 남색)에서 가져왔다.
 파랑(Cobalt)은 주요 행동 하나에만(`primary`), 청록(Mint)은 완료·성공에만(`success`) 쓴다.
+
+### 하지 않는 것
+
+흔한 템플릿(AI 생성 랜딩 페이지) 인상을 주는 장식은 쓰지 않는다. 2026-12-01 에 걷어냈다.
+
+- 배경 모눈·흐린 발광(glow) 같은 배경 장식
+- 깜빡이는 점이 달린 알약 배지(eyebrow), 제목 일부만 브랜드 색으로 칠하기
+- 아이콘 타일을 얹은 2×2 기능 카드, 반투명 블러 카드 → 홈 기능 소개는 테두리 없이 글자만 둔 2행 2열(`dl`)이다
+- 브랜드 색으로 번지는 버튼 그림자, 아래로 넓게 퍼지는 카드 그림자
+- 영문 대문자 + 넓은 자간의 작은 제목(`uppercase tracking-[0.14em]`)
+- 제목의 강한 자간 축소(-0.04em)
 
 ## 3계층 구조
 
@@ -86,15 +95,22 @@ flowchart LR
 | `warning` ★ (`-soft`) | `text-warning` … | amber-600 | amber-400 | 주의 |
 | `inverse` ★ (`-foreground`) | `bg-inverse` | ink-900 | ink-50 | 사진 위 닫기 버튼 |
 | `ring` | `ring-ring` | cobalt-500 | cobalt-400 | 키보드 포커스 |
-| `grid` | (`bg-grid` 내부) | ink-500 13% | ink-400 8% | 모눈 선 |
 
 색 값은 모두 **OKLCH** 다. 단계마다 명도(L)가 고르게 오르도록 맞춰 두어서, 같은 단계 번호면 색상이 달라도 밝기가 비슷하다.
 
-### 글자 (Pretendard Variable · Geist Mono)
+### 글자 (IBM Plex Sans KR · IBM Plex Mono)
+
+- 본문 `IBM Plex Sans KR`(400·500·600·700), 숫자·코드 `IBM Plex Mono`. 둘 다 `next/font/google` 으로 자체 호스팅한다([`app/layout.tsx`](../app/layout.tsx)).
+  한글은 unicode-range 조각으로 나뉘어 화면에 나온 글자만 내려받는다.
+- Pretendard 를 쓰지 않는 이유: 영문 글자가 Inter 라서, Geist Mono 와 함께 쓰면 v0·shadcn 데모와 같은 인상이 난다.
+- 글꼴 변수(`--font-plex-sans`, `--font-plex-mono`) 클래스는 `<html>` 에 붙인다. `--ref-font-*` 가 `:root` 에서 이 변수를 읽으므로
+  `<body>` 에 붙이면 `:root` 에서는 정의되지 않은 변수가 되어 토큰 전체가 무효가 되고 기본 글꼴로 떨어진다.
+- 본문은 `word-break: keep-all` 로 어절 단위로 줄을 바꾼다. Plex 한글은 폭이 넓어 글자 단위로 끊으면 "있습니 / 다." 처럼 남는다.
+- 고정폭 글꼴은 숫자·영문에만 쓴다. Plex Mono 에는 한글이 없어서 한글이 섞이면 자간이 벌어진다.
 
 | Tailwind | 역할 토큰 | 크기 | 행간 | 용도 |
 | --- | --- | --- | --- | --- |
-| `text-display` ★ | `--sys-text-display` | 36 → 56px (`clamp`) | 1.08 | 히어로 제목, 404 |
+| `text-display` ★ | `--sys-text-display` | 32 → 48px (`clamp`) | 1.2 | 히어로 제목, 404 |
 | `text-xl` | `--sys-text-title` | 22px | 1.3 | 페이지 제목 |
 | `text-lg` | `--sys-text-heading` | 17px | 1.4 | 카드 제목 |
 | `text-base` | `--sys-text-body` | 15px | 1.6 | 본문 |
@@ -118,7 +134,7 @@ flowchart LR
 | `shadow-xs` | `--sys-shadow-xs` | 버튼·타일 |
 | `shadow-sm` | `--sys-shadow-raised` | 패널 |
 | `shadow-md` · `shadow-lg` | `--sys-shadow-overlay` | 팝오버(md)·대화상자(lg). shadcn 이 두 이름을 나눠 쓰므로 둘 다 연결했다 |
-| `shadow-brand` ★ | `--sys-shadow-brand` | 주요 버튼의 파란 그림자 |
+| `shadow-brand` ★ | `--sys-shadow-brand` | 주요 버튼의 얇은 그림자 + 윗면 하이라이트 (색이 번지는 빛은 두지 않는다) |
 | `duration-(--sys-motion-*)` | `fast` · `base` · `slow` | 120 · 200 · 320ms |
 | `ease-standard` ★ · `ease-emphasized` ★ | `--sys-ease-*` | out-quart · 살짝 튀는 spring |
 
@@ -137,8 +153,6 @@ flowchart LR
 | `--comp-corner-length` / `-active` | 18px / 32px | 뷰파인더 모서리 길이 (hover 시 늘어남) |
 | `--comp-dropzone-min-h` | 192px → 216px | 드롭존 높이 |
 | `--comp-icon-tile` / `-sm` | 40 / 32px | 아이콘·확장자 타일 |
-| `--comp-status-dot` / `-radius` | 8px / 2px | 히어로 배지의 "작동 중" 네모 점 |
-| `--comp-grid-cell` | 40px → 48px | 배경 모눈 한 칸 |
 | `--comp-qr-size` | 136px | QR 코드 |
 
 마크업에서는 Tailwind 4 의 CSS 변수 문법으로 쓴다.
@@ -151,7 +165,6 @@ flowchart LR
 
 [`app/globals.css`](../app/globals.css) 에 `@utility` 로 정의했다.
 
-- **`bg-grid`** — 두 개의 `linear-gradient` 로 그린 모눈. 선 색은 `--sys-color-grid`, 칸 크기는 `--comp-grid-cell`.
 - **`corner-frame`** — `background-image` 8장으로 네 모서리의 ㄱ자만 그린다. DOM 요소를 늘리지 않는다.
   상태는 바깥에서 변수만 바꿔 표현한다.
 

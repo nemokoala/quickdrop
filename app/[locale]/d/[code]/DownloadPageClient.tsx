@@ -49,7 +49,7 @@ export default function DownloadPageClient({
       <section className="overflow-hidden rounded-(--comp-panel-radius) border border-border bg-card shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-(--sys-motion-slow)">
         <header className="flex flex-col items-center gap-4 border-b border-border-subtle bg-muted/60 px-(--comp-panel-padding) py-7 text-center">
           <div className="flex flex-col items-center gap-1">
-            <p className="text-xs font-semibold tracking-[0.14em] text-subtle-foreground uppercase">
+            <p className="text-xs font-semibold text-subtle-foreground">
               {t("codeLabel")}
             </p>
             <h1 className="text-xl font-bold">
