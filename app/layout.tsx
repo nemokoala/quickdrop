@@ -7,11 +7,13 @@ import "./globals.css";
 
 // 한글·영문이 한 가족인 IBM Plex. Inter(Pretendard 의 영문)·Geist 처럼 흔한 템플릿 글꼴을 피한다.
 // 한글 글리프는 unicode-range 조각으로 나뉘어 화면에 나온 글자만 내려받는다.
+// preload 를 끈다: 켜 두면 조각 수십 개가 응답 헤더(Link)에 실려 nginx 헤더 버퍼를 넘기고 502 가 난다.
 const plexSans = IBM_Plex_Sans_KR({
   variable: "--font-plex-sans",
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 const plexMono = IBM_Plex_Mono({
