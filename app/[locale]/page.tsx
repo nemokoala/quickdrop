@@ -16,7 +16,10 @@ export default function HomePage() {
   const t = useTranslations("Home");
 
   return (
-    <PageShell className="mx-auto max-w-xl px-4 pt-4 pb-16 sm:px-8 sm:pt-8 lg:pt-14">
+    <PageShell
+      backdrop={false}
+      className="mx-auto max-w-xl px-4 pt-4 pb-16 sm:px-8 sm:pt-8 lg:pt-14"
+    >
       {/* 한 열 가운데 배치: 소개 → 폼 → 기능 설명. 모바일과 데스크톱 순서가 같다. */}
       <div className="flex flex-col gap-10">
         <HomeHero />

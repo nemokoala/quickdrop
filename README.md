@@ -34,7 +34,8 @@ NemoDrop은 로그인 없이 파일이나 텍스트를 빠르게 공유하는 �
 ## 디자인 시스템
 
 서비스 이름의 "네모"를 시각 언어로 삼아, 숫자 하나당 네모 한 칸·뷰파인더 모서리로 화면을 구성했습니다.
-배경 장식이나 발광 효과처럼 흔한 템플릿 인상을 주는 장식은 쓰지 않고, 글꼴은 IBM Plex Sans KR·IBM Plex Mono 를 씁니다.
+화면 위쪽은 브랜드 색 띠로 덮고, 홈 기능 소개는 네모 조각으로 그린 그림을 씁니다.
+모눈 선이나 발광 효과처럼 흔한 템플릿 인상을 주는 장식은 쓰지 않고, 글꼴은 IBM Plex Sans KR·IBM Plex Mono 를 씁니다.
 색·글자·반경·그림자·움직임은 모두 `reference → system → component` 3계층 CSS 변수 토큰으로 정의하고 Tailwind CSS 4 `@theme` 에 연결했습니다.
 Tailwind 에 드러나는 이름은 shadcn/ui 와 같아서(`bg-primary`, `text-muted-foreground`, `rounded-md`, `text-sm`) shadcn 컴포넌트를 그대로 들여와도 이 토큰으로 그려집니다.
 Tailwind 기본 팔레트를 비워서 토큰 밖의 클래스는 만들어지지 않고, 라이트·다크 테마는 system 계층에서만 갈라집니다.

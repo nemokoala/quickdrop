@@ -49,6 +49,7 @@
   --color-subtle-foreground: var(--sys-color-subtle-foreground);
   --color-inverse: var(--sys-color-inverse);
   --color-inverse-foreground: var(--sys-color-inverse-foreground);
+  --color-backdrop: var(--sys-color-backdrop);
   --color-border-subtle: var(--sys-color-border-subtle);
   --color-border-strong: var(--sys-color-border-strong);
   --color-primary-hover: var(--sys-color-primary-hover);
@@ -204,6 +205,17 @@
   transition-property: background-size, background-color;
   transition-duration: var(--sys-motion-slow);
   transition-timing-function: var(--sys-ease-emphasized);
+}
+
+/* 브랜드 띠(NemoBackdrop)의 아래 변을 직선으로 끊지 않고 페이지 배경으로 서서히 녹인다. */
+@layer components {
+  .band-fade {
+    mask-image: linear-gradient(
+      to top,
+      transparent 0,
+      black var(--comp-band-fade)
+    );
+  }
 }
 
 @utility scrollbar-thin {

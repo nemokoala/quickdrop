@@ -22,6 +22,8 @@
   --sys-color-accent: var(--ref-ink-100);
   --sys-color-popover: var(--ref-ink-0);
   --sys-color-inverse: var(--ref-ink-900);
+  /* 화면 위쪽 브랜드 띠(NemoBackdrop) */
+  --sys-color-backdrop: var(--ref-cobalt-100);
 
   /* ── Foreground · 글자·아이콘 ──────────────────────────────────────── */
   --sys-color-foreground: var(--ref-ink-950);
@@ -112,6 +114,11 @@
   --sys-color-accent: var(--ref-ink-850);
   --sys-color-popover: var(--ref-ink-900);
   --sys-color-inverse: var(--ref-ink-50);
+  --sys-color-backdrop: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 14%,
+    var(--ref-ink-1000)
+  );
 
   --sys-color-foreground: var(--ref-ink-50);
   --sys-color-muted-foreground: var(--ref-ink-400);

@@ -39,6 +39,10 @@
   --comp-icon-tile: 2.5rem;
   --comp-icon-tile-sm: 2rem;
 
+  /* Brand band · 화면 위쪽 띠(NemoBackdrop). 아래 변을 끊지 않고 배경으로 녹인다. */
+  --comp-band-overhang: 6rem; /* 띠가 소개 아래로 더 내려오는 길이 */
+  --comp-band-fade: 12rem; /* 아래 변에서 위로 이만큼에 걸쳐 투명해진다 */
+
   /* Layout */
   --comp-header-h: 4rem;
   --comp-qr-size: 8.5rem;
