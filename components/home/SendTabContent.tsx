@@ -2,22 +2,14 @@
 
 import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Files, TextCursorInput } from "lucide-react";
 import { toast } from "sonner";
 import FileList from "@/components/upload/FileList";
 import ShareResult from "@/components/upload/ShareResult";
 import TextUploadForm from "@/components/upload/TextUploadForm";
 import UploadZone from "@/components/upload/UploadZone";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  clampUploadExpiryMinutes,
-} from "@/lib/upload-expiry";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { clampUploadExpiryMinutes } from "@/lib/upload-expiry";
 import { MAX_FILE_SIZE, MAX_FILE_SIZE_LABEL } from "@/lib/config";
 import { saveUploadHistory } from "@/lib/upload-history";
 import { useHomeSendDraft } from "@/providers/HomeSendDraftProvider";
@@ -124,83 +116,66 @@ export default function SendTabContent() {
     termsAccepted,
   ]);
 
-  return (
-    <Card className="animate-in border-primary/20 bg-card/95 shadow-lg shadow-primary/10 fade-in slide-in-from-bottom-2 duration-300 backdrop-blur">
-      <CardHeader className="pb-0">
-        <CardTitle className="text-lg">
-          {result
-            ? t("shareCode")
-            : mode === "file"
-              ? t("fileUpload")
-              : t("textShare")}
-        </CardTitle>
-        {!result && <CardDescription>{t("description")}</CardDescription>}
-      </CardHeader>
-      <CardContent>
-        {result ? (
-          <ShareResult result={result} onReset={handleReset} />
-        ) : (
-          <div className="flex flex-col gap-8">
-            <div className="grid grid-cols-2 gap-2">
-              <Button
-                type="button"
-                variant={mode === "file" ? "default" : "outline"}
-                onClick={() => setMode("file")}
-                disabled={isUploading}
-              >
-                {t("file")}
-              </Button>
-              <Button
-                type="button"
-                variant={mode === "text" ? "default" : "outline"}
-                onClick={() => setMode("text")}
-                disabled={isUploading}
-              >
-                {t("text")}
-              </Button>
-            </div>
+  if (result) {
+    return <ShareResult result={result} onReset={handleReset} />;
+  }
 
-            {mode === "file" ? (
-              <>
-                <UploadZone
-                  onFilesSelected={handleFilesSelected}
-                  disabled={isUploading}
-                />
-                <FileList
-                  files={files}
-                  progress={progress}
-                  isUploading={isUploading}
-                  expiryMinutes={expiryMinutes}
-                  termsAccepted={termsAccepted}
-                  onExpiryChange={(value) =>
-                    setExpiryMinutes(clampUploadExpiryMinutes(value))
-                  }
-                  onTermsAcceptedChange={setTermsAccepted}
-                  onRemove={handleRemove}
-                  onUpload={handleUpload}
-                  onReset={handleReset}
-                />
-              </>
-            ) : (
-              <TextUploadForm
-                title={textTitle}
-                content={textContent}
-                expiryMinutes={expiryMinutes}
-                isUploading={isUploading}
-                termsAccepted={termsAccepted}
-                onTitleChange={setTextTitle}
-                onContentChange={setTextContent}
-                onExpiryChange={(value) =>
-                  setExpiryMinutes(clampUploadExpiryMinutes(value))
-                }
-                onTermsAcceptedChange={setTermsAccepted}
-                onUpload={handleUpload}
-                onReset={handleReset}
-              />
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+  return (
+    <Tabs
+      value={mode}
+      onValueChange={(value) => setMode(value as typeof mode)}
+      className="gap-5"
+    >
+      <TabsList variant="line">
+        <TabsTrigger value="file" disabled={isUploading}>
+          <Files />
+          {t("file")}
+        </TabsTrigger>
+        <TabsTrigger value="text" disabled={isUploading}>
+          <TextCursorInput />
+          {t("text")}
+        </TabsTrigger>
+      </TabsList>
+
+      <TabsContent value="file" className="flex flex-col gap-5">
+        <UploadZone
+          onFilesSelected={handleFilesSelected}
+          disabled={isUploading}
+          compact={files.length > 0}
+        />
+        <FileList
+          files={files}
+          progress={progress}
+          isUploading={isUploading}
+          expiryMinutes={expiryMinutes}
+          termsAccepted={termsAccepted}
+          onExpiryChange={(value) =>
+            setExpiryMinutes(clampUploadExpiryMinutes(value))
+          }
+          onTermsAcceptedChange={setTermsAccepted}
+          onRemove={handleRemove}
+          onUpload={handleUpload}
+          onReset={handleReset}
+        />
+      </TabsContent>
+
+      <TabsContent value="text">
+        <TextUploadForm
+          title={textTitle}
+          content={textContent}
+          expiryMinutes={expiryMinutes}
+          isUploading={isUploading}
+          termsAccepted={termsAccepted}
+          onTitleChange={setTextTitle}
+          onContentChange={setTextContent}
+          onExpiryChange={(value) =>
+            setExpiryMinutes(clampUploadExpiryMinutes(value))
+          }
+          onTermsAcceptedChange={setTermsAccepted}
+          onUpload={handleUpload}
+          onReset={handleReset}
+        />
+      </TabsContent>
+    </Tabs>
   );
 }

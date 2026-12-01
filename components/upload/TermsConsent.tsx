@@ -57,13 +57,13 @@ export default function TermsConsent({
 
   return (
     <>
-      <label className="flex gap-3 rounded-lg border bg-background/70 px-4 py-3 text-sm leading-6">
+      <label className="flex cursor-pointer items-start gap-3 rounded-(--comp-control-radius) bg-muted px-3.5 py-3 text-sm ring-1 ring-border-subtle ring-inset transition-colors hover:ring-border has-checked:bg-primary-soft has-checked:ring-transparent">
         <input
           type="checkbox"
           checked={checked}
           disabled={disabled}
           onChange={(event) => onCheckedChange(event.target.checked)}
-          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed"
+          className="nd-checkbox mt-px"
           aria-describedby="upload-legal-consent-description"
         />
         <span
@@ -74,7 +74,7 @@ export default function TermsConsent({
             terms: (chunks) => (
               <button
                 type="button"
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="cursor-pointer font-semibold text-primary-soft-foreground underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
                 onClick={(event) => openLegalModal(event, "terms")}
               >
                 {chunks}
@@ -83,7 +83,7 @@ export default function TermsConsent({
             privacy: (chunks) => (
               <button
                 type="button"
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="cursor-pointer font-semibold text-primary-soft-foreground underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
                 onClick={(event) => openLegalModal(event, "privacy")}
               >
                 {chunks}
@@ -97,7 +97,7 @@ export default function TermsConsent({
         open={openModal !== null}
         onOpenChange={(open) => !open && setOpenModal(null)}
       >
-        <DialogContent className="max-w-2xl px-4 py-10">
+        <DialogContent className="max-w-2xl px-2 py-8 sm:max-w-2xl sm:px-4">
           {openModal && <LegalModalContent type={openModal} />}
         </DialogContent>
       </Dialog>

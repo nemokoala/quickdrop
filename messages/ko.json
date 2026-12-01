@@ -11,7 +11,17 @@
     "migrationNoticeLead": "사이트 주소가 ",
     "migrationNoticeTail": "(으)로 변경되었습니다.",
     "migrationExpiry": "기존 도메인은 2026-08-27에 만료됩니다.",
-    "migrationDismiss": "안내 닫기"
+    "migrationDismiss": "안내 닫기",
+    "heroEyebrow": "로그인 없는 임시 공유",
+    "heroTitle": "파일도 텍스트도\n<accent>코드 여섯 자리</accent>로",
+    "featureCodeTitle": "6자리 코드",
+    "featureCodeBody": "받는 사람은 코드만 입력하면 끝.",
+    "featureQrTitle": "QR · 링크",
+    "featureQrBody": "휴대폰과 PC 사이도 바로 전달.",
+    "featureExpiryTitle": "자동 만료",
+    "featureExpiryBody": "30분~3시간 뒤 스스로 사라집니다.",
+    "featureSizeTitle": "최대 {maxSize}",
+    "featureSizeBody": "여러 파일은 ZIP 하나로 받기."
   },
   "Language": {
     "label": "언어 선택",
@@ -52,7 +62,8 @@
     "uploading": "업로드 중...",
     "upload": "업로드",
     "previewTitle": "이미지 미리보기",
-    "previewAlt": "미리보기"
+    "previewAlt": "미리보기",
+    "remove": "{name} 제거"
   },
   "TextUpload": {
     "title": "텍스트 공유",
@@ -150,7 +161,10 @@
     "copyLink": "공유 링크 복사",
     "linkCopied": "링크가 복사됨",
     "qrInstruction": "QR 코드 또는 링크로 열기",
-    "newUpload": "새로 업로드"
+    "newUpload": "새로 업로드",
+    "ready": "공유 준비 완료",
+    "copyCode": "코드 복사",
+    "codeCopied": "코드가 복사됨"
   },
   "History": {
     "title": "이전 업로드",
@@ -172,7 +186,8 @@
     "fileSummary": "파일 {count}개 / {size}",
     "backHome": "파일 올리기",
     "downloadFile": "{name} 다운로드",
-    "downloadZip": "전체 ZIP 다운로드 ({count}개)"
+    "downloadZip": "전체 ZIP 다운로드 ({count}개)",
+    "codeLabel": "공유 코드"
   },
   "NotFound": {
     "codeTitle": "코드를 찾을 수 없습니다",
@@ -186,5 +201,11 @@
     "expired": "만료됨",
     "hoursMinutes": "{hours}시간 {minutes}분 후 만료",
     "minutes": "{minutes}분 후 만료"
+  },
+  "Theme": {
+    "toggle": "라이트·다크 테마 전환"
+  },
+  "Footer": {
+    "tagline": "임시 파일·텍스트 공유"
   }
 }

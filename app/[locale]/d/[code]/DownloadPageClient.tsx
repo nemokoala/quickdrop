@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Check, Clock, Copy } from "lucide-react";
+import { ArrowLeft, Check, Clock3, Copy, TimerOff } from "lucide-react";
 import DownloadActions from "@/components/download/DownloadActions";
 import FileTable from "@/components/download/FileTable";
+import PageShell from "@/components/layout/PageShell";
+import CodeCells from "@/components/shared/CodeCells";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/input";
 import { formatBytes, formatExpiry } from "@/lib/format";
 import type { FileInfo, SessionKind, TextInfo } from "@/types/nemodrop";
 
@@ -44,94 +45,80 @@ export default function DownloadPageClient({
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
-      <div className="w-full max-w-lg">
-        <div className="mb-8 text-center">
-          <Image
-            src="/icon.svg"
-            alt=""
-            aria-hidden="true"
-            width={72}
-            height={72}
-            className="mx-auto mb-4 h-18 w-18 rounded-2xl shadow-lg shadow-primary/15"
-          />
-          <h1 className="text-4xl font-bold tracking-tight">NemoDrop</h1>
-          <p className="mt-2 text-muted-foreground">
-            {kind === "text" ? t("sharedText") : t("receiveFile")}
-          </p>
-        </div>
+    <PageShell className="mx-auto flex max-w-xl flex-col gap-4 px-4 pt-4 pb-16 sm:px-8 sm:pt-10">
+      <section className="overflow-hidden rounded-(--comp-panel-radius) border border-border bg-card shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-(--sys-motion-slow)">
+        <header className="flex flex-col items-center gap-4 border-b border-border-subtle bg-muted/60 px-(--comp-panel-padding) py-7 text-center">
+          <div className="flex flex-col items-center gap-1">
+            <p className="text-xs font-semibold tracking-[0.14em] text-subtle-foreground uppercase">
+              {t("codeLabel")}
+            </p>
+            <h1 className="text-xl font-bold">
+              {kind === "text" ? t("sharedText") : t("receiveFile")}
+            </h1>
+          </div>
+          <CodeCells code={code} />
+          <Badge variant={expired ? "destructive" : "neutral"}>
+            <Clock3 />
+            {formatExpiry(expiresAt, locale)}
+          </Badge>
+        </header>
 
-        <Card>
-          <CardHeader className="pb-4">
-            <div className="flex items-center justify-between gap-3">
-              <CardTitle className="text-lg font-mono tracking-widest">
-                {code}
-              </CardTitle>
-              <Badge
-                variant={expired ? "destructive" : "outline"}
-                className="gap-1 text-xs"
-              >
-                <Clock className="h-3 w-3" />
-                {formatExpiry(expiresAt, locale)}
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            {expired ? (
-              <div className="py-8 text-center text-muted-foreground">
-                <p className="font-medium">{t("expiredTitle")}</p>
-                <p className="mt-1 text-sm">{t("expiredDescription")}</p>
-              </div>
-            ) : kind === "text" && text ? (
-              <>
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-medium">{text.title}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {formatBytes(text.size)}
-                    </p>
-                  </div>
-                  <Button onClick={handleCopy} className="gap-2" size="sm">
-                    {copied ? (
-                      <Check className="h-4 w-4" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                    {copied ? t("copied") : t("copyText")}
-                  </Button>
-                </div>
-                <textarea
-                  readOnly
-                  value={text.content}
-                  className="min-h-72 rounded-lg border bg-muted/20 px-3 py-3 text-sm outline-none"
-                />
-              </>
-            ) : (
-              <>
-                <p className="text-sm text-muted-foreground">
-                  {t("fileSummary", {
-                    count: files.length,
-                    size: formatBytes(totalSize),
-                  })}
+        <div className="flex flex-col gap-4 p-(--comp-panel-padding)">
+          {expired ? (
+            <div className="flex flex-col items-center gap-3 py-6 text-center">
+              <span className="flex size-12 items-center justify-center rounded-lg bg-destructive-soft text-destructive">
+                <TimerOff className="size-5" />
+              </span>
+              <div className="flex flex-col gap-1">
+                <p className="text-lg font-semibold">{t("expiredTitle")}</p>
+                <p className="text-sm text-balance text-muted-foreground">
+                  {t("expiredDescription")}
                 </p>
-                <FileTable files={files} />
-                {files.length > 1 && (
-                  <DownloadActions code={code} fileCount={files.length} />
-                )}
-              </>
-            )}
-          </CardContent>
-        </Card>
-
-        <div className="mt-4 flex justify-center">
-          <Button variant="ghost" asChild className="gap-2 text-muted-foreground">
-            <Link href={`/${locale}`}>
-              <ArrowLeft className="h-4 w-4" />
-              {t("backHome")}
-            </Link>
-          </Button>
+              </div>
+            </div>
+          ) : kind === "text" && text ? (
+            <>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold">{text.title}</p>
+                  <p className="font-mono text-xs text-subtle-foreground">
+                    {formatBytes(text.size)}
+                  </p>
+                </div>
+                <Button onClick={handleCopy} size="sm" variant={copied ? "soft" : "default"}>
+                  {copied ? <Check /> : <Copy />}
+                  {copied ? t("copied") : t("copyText")}
+                </Button>
+              </div>
+              <Textarea
+                readOnly
+                value={text.content}
+                className="min-h-72 font-mono text-sm"
+              />
+            </>
+          ) : (
+            <>
+              <p className="text-sm font-semibold text-muted-foreground">
+                {t("fileSummary", {
+                  count: files.length,
+                  size: formatBytes(totalSize),
+                })}
+              </p>
+              <FileTable files={files} />
+              {files.length > 1 && (
+                <DownloadActions code={code} fileCount={files.length} />
+              )}
+            </>
+          )}
         </div>
-      </div>
-    </main>
+      </section>
+
+      <Button variant="ghost" asChild className="self-center">
+        <Link href={`/${locale}`}>
+          <ArrowLeft />
+          {t("backHome")}
+        </Link>
+      </Button>
+    </PageShell>
   );
 }

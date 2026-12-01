@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { FileIcon, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
+import ExpirySelect from "@/components/shared/ExpirySelect";
+import FileTypeTile from "@/components/shared/FileTypeTile";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -13,12 +15,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import TermsConsent from "@/components/upload/TermsConsent";
 import { formatBytes } from "@/lib/format";
-import {
-  formatUploadExpiryMinutes,
-  MAX_UPLOAD_EXPIRY_MINUTES,
-  MIN_UPLOAD_EXPIRY_MINUTES,
-  UPLOAD_EXPIRY_STEP_MINUTES,
-} from "@/lib/upload-expiry";
+import { formatUploadExpiryMinutes } from "@/lib/upload-expiry";
 import type { UploadProgress } from "@/types/nemodrop";
 
 interface FileListProps {
@@ -75,104 +72,89 @@ export default function FileList({
 
   return (
     <>
-      <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-muted-foreground">
-            {t("summary", { count: files.length, size: formatBytes(totalSize) })}
-          </span>
-          {!isUploading && (
-            <Button variant="outline" size="sm" onClick={onReset}>
-              {t("removeAll")}
-            </Button>
-          )}
-        </div>
-
-        <ul className="thin-blue-scrollbar flex max-h-60 flex-col gap-2 overflow-y-auto pr-1">
-          {files.map((file, index) => {
-            const previewUrl = previews[`${file.name}-${file.size}`];
-
-            return (
-              <li
-                key={`${file.name}-${index}`}
-                className="flex items-center gap-3 rounded-lg bg-muted/40 px-3 py-2"
-              >
-                {previewUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={previewUrl}
-                    alt={file.name}
-                    className="h-8 w-8 shrink-0 cursor-zoom-in rounded object-cover"
-                    onClick={() => setOverlayUrl(previewUrl)}
-                  />
-                ) : (
-                  <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
-                )}
-
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{file.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {formatBytes(file.size)}
-                  </p>
-                </div>
-
-                {!isUploading && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 shrink-0"
-                    onClick={() => onRemove(index)}
-                  >
-                    <X className="h-3 w-3" />
-                  </Button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="rounded-lg border bg-background/70 px-4 py-3">
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-sm font-medium">{t("expiryTitle")}</p>
-              <p className="text-xs text-muted-foreground">
-                {t("expiryDescription", { duration })}
-              </p>
-            </div>
-            <span className="rounded-md bg-muted px-2 py-1 text-sm font-semibold">
-              {duration}
+      <div className="flex flex-col gap-5 animate-in fade-in slide-in-from-bottom-1 duration-(--sys-motion-base)">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-semibold text-muted-foreground">
+              {t("summary", { count: files.length, size: formatBytes(totalSize) })}
             </span>
+            {!isUploading && (
+              <Button variant="ghost" size="xs" onClick={onReset}>
+                {t("removeAll")}
+              </Button>
+            )}
           </div>
 
-          <input
-            type="range"
-            min={MIN_UPLOAD_EXPIRY_MINUTES}
-            max={MAX_UPLOAD_EXPIRY_MINUTES}
-            step={UPLOAD_EXPIRY_STEP_MINUTES}
-            value={expiryMinutes}
-            onChange={(event) => onExpiryChange(Number(event.target.value))}
-            disabled={isUploading}
-            className="h-2 w-full cursor-pointer accent-primary disabled:cursor-not-allowed"
-            aria-label={t("expiryAria")}
-          />
+          <ul className="scrollbar-thin -mr-1 flex max-h-64 flex-col gap-1.5 overflow-y-auto pr-1">
+            {files.map((file, index) => {
+              const previewUrl = previews[`${file.name}-${file.size}`];
 
-          <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-            <span>{t("minDuration")}</span>
-            <span>{t("maxDuration")}</span>
-          </div>
+              return (
+                <li
+                  key={`${file.name}-${index}`}
+                  className="flex items-center gap-3 rounded-(--comp-control-radius) border border-border-subtle bg-card p-2 pr-2.5"
+                >
+                  {previewUrl ? (
+                    <button
+                      type="button"
+                      className="size-(--comp-icon-tile) shrink-0 cursor-zoom-in overflow-hidden rounded-sm ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      onClick={() => setOverlayUrl(previewUrl)}
+                      aria-label={t("previewTitle")}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={previewUrl}
+                        alt={file.name}
+                        className="size-full object-cover"
+                      />
+                    </button>
+                  ) : (
+                    <FileTypeTile fileName={file.name} />
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{file.name}</p>
+                    <p className="font-mono text-xs text-subtle-foreground">
+                      {formatBytes(file.size)}
+                    </p>
+                  </div>
+
+                  {!isUploading && (
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => onRemove(index)}
+                      aria-label={t("remove", { name: file.name })}
+                    >
+                      <X />
+                    </Button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
-        {isUploading && progress !== null && (
-          <div className="flex flex-col gap-1">
-            <div className="flex justify-between text-xs text-muted-foreground">
-              <span>{t("uploading")}</span>
-              <span>{progress.percent}%</span>
-            </div>
-            <Progress value={progress.percent} className="h-2" />
-          </div>
-        )}
+        <ExpirySelect
+          value={expiryMinutes}
+          title={t("expiryTitle")}
+          description={t("expiryDescription", { duration })}
+          disabled={isUploading}
+          onChange={onExpiryChange}
+        />
 
-        {!isUploading && (
-          <>
+        {isUploading && progress !== null ? (
+          <div className="flex flex-col gap-2 rounded-(--comp-control-radius) bg-muted p-3.5 ring-1 ring-border-subtle ring-inset">
+            <div className="flex justify-between text-sm font-semibold">
+              <span>{t("uploading")}</span>
+              <span className="font-mono text-primary tabular-nums">
+                {progress.percent}%
+              </span>
+            </div>
+            <Progress value={progress.percent} />
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
             <TermsConsent
               checked={termsAccepted}
               disabled={isUploading}
@@ -185,8 +167,9 @@ export default function FileList({
               size="lg"
             >
               {t("upload")}
+              <ArrowRight />
             </Button>
-          </>
+          </div>
         )}
       </div>
 
@@ -205,10 +188,10 @@ export default function FileList({
               <img
                 src={overlayUrl}
                 alt={t("previewAlt")}
-                className="block max-h-[85vh] max-w-[90vw] rounded-lg object-contain"
+                className="block max-h-[85vh] max-w-[90vw] rounded-lg object-contain shadow-lg"
               />
-              <DialogClose className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white shadow-md backdrop-blur-sm transition-colors hover:bg-black/80">
-                <X className="h-4 w-4" />
+              <DialogClose className="absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-full bg-inverse/70 text-inverse-foreground backdrop-blur-sm transition-colors hover:bg-inverse">
+                <X className="size-4" />
               </DialogClose>
             </div>
           )}

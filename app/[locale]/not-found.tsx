@@ -2,45 +2,48 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Compass, Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import PageShell from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function GlobalNotFound() {
   const locale = useLocale();
   const t = useTranslations("NotFound");
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
-      <div className="max-w-md animate-in space-y-6 text-center fade-in slide-in-from-bottom-8 duration-700">
-        <div className="flex flex-col items-center justify-center">
-          <h1 className="select-none text-9xl font-black text-primary/10">404</h1>
-          <div className="-mt-16 rounded-full border bg-background p-4 shadow-xl">
-            <Compass className="h-16 w-16 animate-pulse text-primary" />
-          </div>
+    <PageShell className="flex items-center justify-center px-4 py-16">
+      <div className="flex max-w-md flex-col items-center gap-7 text-center animate-in fade-in slide-in-from-bottom-4 duration-(--sys-motion-slow)">
+        {/* 404 도 네모 세 칸 */}
+        <div aria-hidden="true" className="flex gap-2.5">
+          {["4", "0", "4"].map((digit, index) => (
+            <span
+              key={index}
+              style={{ animationDelay: `${index * 80}ms` }}
+              className={cn(
+                "flex size-20 items-center justify-center rounded-lg border font-mono text-display font-bold shadow-sm animate-in fade-in zoom-in-90 fill-mode-both duration-(--sys-motion-slow) ease-emphasized sm:size-24",
+                index === 1
+                  ? "border-transparent bg-primary text-primary-foreground"
+                  : "border-border-strong bg-card text-foreground",
+              )}
+            >
+              {digit}
+            </span>
+          ))}
         </div>
 
-        <div className="space-y-2">
-          <h2 className="text-3xl font-bold tracking-tight">
-            {t("pageTitle")}
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            {t("pageDescription")}
-          </p>
+        <div className="flex flex-col gap-2">
+          <h1 className="text-xl font-bold">{t("pageTitle")}</h1>
+          <p className="text-base text-balance text-muted-foreground">{t("pageDescription")}</p>
         </div>
 
-        <div className="pt-4">
-          <Button
-            asChild
-            size="lg"
-            className="rounded-full px-8 font-semibold shadow-lg transition-all hover:shadow-primary/20"
-          >
-            <Link href={`/${locale}`}>
-              <Home className="mr-2 h-5 w-5" />
-              {t("home")}
-            </Link>
-          </Button>
-        </div>
+        <Button asChild size="lg">
+          <Link href={`/${locale}`}>
+            <ArrowLeft />
+            {t("home")}
+          </Link>
+        </Button>
       </div>
-    </main>
+    </PageShell>
   );
 }

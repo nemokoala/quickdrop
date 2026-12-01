@@ -11,7 +11,17 @@
     "migrationNoticeLead": "The site address has changed to ",
     "migrationNoticeTail": ".",
     "migrationExpiry": "The old domain expires on 2026-08-27.",
-    "migrationDismiss": "Dismiss notice"
+    "migrationDismiss": "Dismiss notice",
+    "heroEyebrow": "Temporary sharing, no sign-in",
+    "heroTitle": "Files or text,\nin <accent>six digits</accent>",
+    "featureCodeTitle": "6-digit code",
+    "featureCodeBody": "Recipients just type the code.",
+    "featureQrTitle": "QR & link",
+    "featureQrBody": "Hop between phone and desktop.",
+    "featureExpiryTitle": "Auto-expiry",
+    "featureExpiryBody": "Gone after 30 min to 3 hours.",
+    "featureSizeTitle": "Up to {maxSize}",
+    "featureSizeBody": "Many files arrive as one ZIP."
   },
   "Language": {
     "label": "Select language",
@@ -52,7 +62,8 @@
     "uploading": "Uploading...",
     "upload": "Upload",
     "previewTitle": "Image preview",
-    "previewAlt": "Preview"
+    "previewAlt": "Preview",
+    "remove": "Remove {name}"
   },
   "TextUpload": {
     "title": "Share text",
@@ -150,7 +161,10 @@
     "copyLink": "Copy share link",
     "linkCopied": "Link copied",
     "qrInstruction": "Open with QR code or link",
-    "newUpload": "New upload"
+    "newUpload": "New upload",
+    "ready": "Ready to share",
+    "copyCode": "Copy code",
+    "codeCopied": "Code copied"
   },
   "History": {
     "title": "Previous uploads",
@@ -172,7 +186,8 @@
     "fileSummary": "{count} files / {size}",
     "backHome": "Upload files",
     "downloadFile": "Download {name}",
-    "downloadZip": "Download ZIP ({count})"
+    "downloadZip": "Download ZIP ({count})",
+    "codeLabel": "Share code"
   },
   "NotFound": {
     "codeTitle": "Code not found",
@@ -186,5 +201,11 @@
     "expired": "Expired",
     "hoursMinutes": "Expires in {hours}h {minutes}m",
     "minutes": "Expires in {minutes}m"
+  },
+  "Theme": {
+    "toggle": "Toggle light or dark theme"
+  },
+  "Footer": {
+    "tagline": "Temporary file & text sharing"
   }
 }

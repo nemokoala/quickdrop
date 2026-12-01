@@ -2,59 +2,45 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { FileQuestion, Home } from "lucide-react";
+import { ArrowLeft, SearchX, ShieldCheck } from "lucide-react";
+import PageShell from "@/components/layout/PageShell";
 import CodeInput from "@/components/shared/CodeInput";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function NotFound() {
   const locale = useLocale();
   const t = useTranslations("NotFound");
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
-      <div className="w-full max-w-md animate-in fade-in zoom-in duration-500">
-        <Card className="overflow-hidden border-2 border-muted-foreground/20 bg-card/50 backdrop-blur-sm">
-          <div className="absolute left-0 top-0 h-1 w-full bg-linear-to-r from-destructive/50 via-destructive to-destructive/50" />
-
-          <CardHeader className="pb-2 pt-10 text-center">
-            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-destructive/10 text-destructive ring-8 ring-destructive/5">
-              <FileQuestion className="h-14 w-14" />
-            </div>
-            <CardTitle className="text-3xl font-bold tracking-tight text-foreground">
-              {t("codeTitle")}
-            </CardTitle>
-          </CardHeader>
-
-          <CardContent className="space-y-8 px-8 pb-10 text-center">
-            <p className="text-lg leading-relaxed text-muted-foreground">
+    <PageShell className="mx-auto flex max-w-md flex-col gap-4 px-4 pt-4 pb-16 sm:pt-10">
+      <section className="overflow-hidden rounded-(--comp-panel-radius) border border-border bg-card shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-(--sys-motion-slow)">
+        <div className="flex flex-col items-center gap-4 border-b border-border-subtle bg-muted/60 px-(--comp-panel-padding) py-7 text-center">
+          <span className="flex size-12 items-center justify-center rounded-lg bg-destructive-soft text-destructive">
+            <SearchX className="size-5" />
+          </span>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-xl font-bold">{t("codeTitle")}</h1>
+            <p className="text-sm text-balance text-muted-foreground">
               {t("codeDescription")}
             </p>
+          </div>
+        </div>
 
-            <CodeInput />
+        <div className="flex flex-col gap-5 p-(--comp-panel-padding)">
+          <CodeInput />
+          <p className="flex items-start gap-2 rounded-(--comp-control-radius) bg-muted px-3.5 py-3 text-xs text-subtle-foreground ring-1 ring-border-subtle ring-inset">
+            <ShieldCheck className="mt-px size-3.5 shrink-0 text-success" />
+            {t("securityNote")}
+          </p>
+        </div>
+      </section>
 
-            <div className="flex flex-col gap-3 pt-2">
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="h-12 w-full text-md font-medium transition-all hover:bg-muted/50"
-              >
-                <Link href={`/${locale}`}>
-                  <Home className="mr-2 h-5 w-5" />
-                  {t("home")}
-                </Link>
-              </Button>
-            </div>
-
-            <div className="border-t border-muted/20 pt-4">
-              <p className="text-[13px] leading-relaxed text-muted-foreground">
-                {t("securityNote")}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </main>
+      <Button variant="ghost" asChild className="self-center">
+        <Link href={`/${locale}`}>
+          <ArrowLeft />
+          {t("home")}
+        </Link>
+      </Button>
+    </PageShell>
   );
 }

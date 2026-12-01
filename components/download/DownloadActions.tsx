@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Download } from "lucide-react";
+import { FolderDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface DownloadActionsProps {
@@ -25,8 +25,8 @@ export default function DownloadActions({
   if (fileCount === 0) return null;
 
   return (
-    <Button onClick={handleDownloadAll} className="w-full gap-2" size="lg">
-      <Download className="h-4 w-4" />
+    <Button onClick={handleDownloadAll} className="w-full" size="lg">
+      <FolderDown />
       {t("downloadZip", { count: fileCount })}
     </Button>
   );

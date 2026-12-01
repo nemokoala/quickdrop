@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Clock3, Copy, FileText, Trash2, Upload } from "lucide-react";
+import { Check, Clock3, Copy, Files, FileText, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,8 @@ import {
   UPLOAD_HISTORY_EVENT,
   type UploadHistoryItem,
 } from "@/lib/upload-history";
-import { formatBytes, formatExpiry } from "@/lib/format";
+import { formatBytes, formatExpiry, isExpired } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 function formatSavedAt(savedAt: string, locale: string) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "ko-KR", {
@@ -65,88 +66,94 @@ export default function UploadHistory() {
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
-      <div className="mb-3 flex items-end justify-between gap-3">
+    <section className="mt-8 animate-in fade-in slide-in-from-bottom-2 duration-(--sys-motion-slow)">
+      <div className="mb-3 flex items-end justify-between gap-3 px-1">
         <div>
           <h2 className="text-sm font-semibold">{t("title")}</h2>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t("description")}
-          </p>
+          <p className="mt-0.5 text-xs text-subtle-foreground">{t("description")}</p>
         </div>
-        <Badge variant="outline" className="shrink-0 text-xs">
+        <Badge variant="neutral" className="shrink-0">
           {t("recent", { count: items.length })}
         </Badge>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-primary/15 bg-card/90 shadow-lg shadow-primary/5 backdrop-blur">
-        <ul className="divide-y divide-border/70">
-          {items.map((item) => {
-            const Icon = item.kind === "text" ? FileText : Upload;
-            const title =
-              item.kind === "text" && !item.title ? t("sharedText") : item.title;
-            const detail =
-              item.kind === "text"
-                ? t("textDetail")
-                : t("fileDetail", { count: getStoredFileCount(item) });
+      <ul className="divide-y divide-border-subtle overflow-hidden rounded-(--comp-panel-radius) border border-border bg-card shadow-xs">
+        {items.map((item) => {
+          const Icon = item.kind === "text" ? FileText : Files;
+          const title =
+            item.kind === "text" && !item.title ? t("sharedText") : item.title;
+          const detail =
+            item.kind === "text"
+              ? t("textDetail")
+              : t("fileDetail", { count: getStoredFileCount(item) });
+          const expired = isExpired(item.expiresAt);
 
-            return (
-              <li key={item.code} className="p-3">
-                <div className="mt-1 flex min-w-0 items-start gap-3">
-                  <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Icon className="h-4 w-4" />
-                  </div>
+          return (
+            <li
+              key={item.code}
+              className="group relative flex items-center gap-3 px-3.5 py-3 transition-colors hover:bg-muted"
+            >
+              <span className="flex size-(--comp-icon-tile) shrink-0 items-center justify-center rounded-sm bg-primary-soft text-primary">
+                <Icon className="size-4" />
+              </span>
 
-                  <div className="min-w-0 flex-1">
-                    <Link
-                      href={`/${locale}/d/${item.code}`}
-                      className="block truncate text-sm font-semibold hover:text-primary"
-                    >
-                      {title}
-                    </Link>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                      <span className="font-mono font-medium text-foreground">
-                        {item.code}
-                      </span>
-                      <span>{detail}</span>
-                      <span>{formatBytes(item.totalSize)}</span>
-                      <span>{formatSavedAt(item.savedAt, locale)}</span>
-                    </div>
-                    <div className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground">
-                      <Clock3 className="h-3 w-3" />
-                      {formatExpiry(item.expiresAt, locale)}
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={() => handleCopy(item.code)}
-                      aria-label={t("copyLink")}
-                    >
-                      {copiedCode === item.code ? (
-                        <Check className="h-4 w-4 text-green-600" />
-                      ) : (
-                        <Copy className="h-4 w-4" />
-                      )}
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={() => handleRemove(item.code)}
-                      aria-label={t("remove")}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
-                  </div>
+              <div className="min-w-0 flex-1">
+                <Link
+                  href={`/${locale}/d/${item.code}`}
+                  className="block truncate text-sm font-semibold outline-none after:absolute after:inset-0 hover:text-primary focus-visible:underline"
+                >
+                  {title}
+                </Link>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-subtle-foreground">
+                  <span className="rounded-xs bg-muted px-1.5 py-px font-mono font-semibold tracking-wider text-foreground ring-1 ring-border-subtle ring-inset">
+                    {item.code}
+                  </span>
+                  <span>{detail}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono">{formatBytes(item.totalSize)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{formatSavedAt(item.savedAt, locale)}</span>
                 </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                <div
+                  className={cn(
+                    "mt-1.5 inline-flex items-center gap-1 text-xs",
+                    expired ? "text-destructive" : "text-subtle-foreground",
+                  )}
+                >
+                  <Clock3 className="size-3" />
+                  {formatExpiry(item.expiresAt, locale)}
+                </div>
+              </div>
+
+              <div className="relative z-10 flex shrink-0 items-center gap-0.5">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => handleCopy(item.code)}
+                  aria-label={t("copyLink")}
+                >
+                  {copiedCode === item.code ? (
+                    <Check className="text-success" />
+                  ) : (
+                    <Copy />
+                  )}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => handleRemove(item.code)}
+                  aria-label={t("remove")}
+                  className="hover:bg-destructive-soft hover:text-destructive"
+                >
+                  <Trash2 />
+                </Button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

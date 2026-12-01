@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Download, FileIcon } from "lucide-react";
+import { Download } from "lucide-react";
+import FileTypeTile from "@/components/shared/FileTypeTile";
 import { Button } from "@/components/ui/button";
 import { formatBytes } from "@/lib/format";
 import type { FileInfo } from "@/types/nemodrop";
@@ -21,27 +22,26 @@ export default function FileTable({ files }: FileTableProps) {
   };
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className="scrollbar-thin flex max-h-[26rem] flex-col gap-1.5 overflow-y-auto">
       {files.map((file) => (
         <li
           key={file.id}
-          className="flex items-center gap-3 rounded-lg bg-muted/40 px-3 py-2"
+          className="flex items-center gap-3 rounded-(--comp-control-radius) border border-border-subtle bg-card p-2 pr-2.5 transition-colors hover:border-border"
         >
-          <FileIcon className="h-5 w-5 shrink-0 text-muted-foreground" />
+          <FileTypeTile fileName={file.originalName} />
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{file.originalName}</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="font-mono text-xs text-subtle-foreground">
               {formatBytes(file.size)}
             </p>
           </div>
           <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8 shrink-0"
+            variant="soft"
+            size="icon-sm"
             onClick={() => handleDownload(file)}
             aria-label={t("downloadFile", { name: file.originalName })}
           >
-            <Download className="h-4 w-4" />
+            <Download />
           </Button>
         </li>
       ))}
