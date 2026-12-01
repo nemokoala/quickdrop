@@ -38,7 +38,7 @@ NemoDrop은 로그인 없이 파일이나 텍스트를 빠르게 공유하는 �
 Tailwind 에 드러나는 이름은 shadcn/ui 와 같아서(`bg-primary`, `text-muted-foreground`, `rounded-md`, `text-sm`) shadcn 컴포넌트를 그대로 들여와도 이 토큰으로 그려집니다.
 Tailwind 기본 팔레트를 비워서 토큰 밖의 클래스는 만들어지지 않고, 라이트·다크 테마는 system 계층에서만 갈라집니다.
 비워 두는 것만으로 못 막는 임의 값(`bg-[#…]`, `text-[13px]`)과 원시 토큰 직접 참조는 ESLint 규칙이 막습니다.
-이 규칙은 Claude Code 수정 직후, `npm run lint`, 배포 CI 세 곳에서 돕니다.
+이 규칙은 Claude Code 수정 직후, 커밋 직전, `npm run lint`, 배포 CI 네 곳에서 돕니다.
 
 - 토큰 파일: [`styles/tokens/`](./styles/tokens)
 - 강제 규칙: [`eslint-rules/design-tokens.mjs`](./eslint-rules/design-tokens.mjs)
@@ -65,6 +65,10 @@ npm run dev
 ```
 
 개발 서버는 `http://localhost:3001`에서 실행됩니다.
+
+`npm install` 하면 git pre-commit 훅(husky)이 함께 설치됩니다. 커밋할 때 스테이징한 파일만 골라
+ESLint(`--fix`)와 Prettier 를 돌리고, 고칠 수 없는 린트 오류가 있으면 커밋을 막습니다.
+전체 파일 포맷은 `npm run format`, 확인만 할 때는 `npm run format:check` 를 씁니다.
 
 프로덕션 빌드는 아래 명령으로 확인합니다.
 
