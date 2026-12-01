@@ -44,17 +44,11 @@ export default function HomePage() {
             </TabsList>
           </div>
 
-          <TabsContent
-            value="send"
-            className="p-(--comp-panel-padding) animate-in fade-in duration-(--sys-motion-base)"
-          >
+          <TabsContent value="send" className="p-(--comp-panel-padding)">
             <SendTabContent />
           </TabsContent>
 
-          <TabsContent
-            value="receive"
-            className="p-(--comp-panel-padding) animate-in fade-in duration-(--sys-motion-base)"
-          >
+          <TabsContent value="receive" className="p-(--comp-panel-padding)">
             <ReceiveTabContent />
           </TabsContent>
         </Tabs>
