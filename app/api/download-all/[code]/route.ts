@@ -8,7 +8,7 @@ import { getRequestLogContext, sendDiscordLog } from "@/lib/discord-webhook";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: Promise<{ code: string }> }
+  { params }: { params: Promise<{ code: string }> },
 ) {
   const { code } = await params;
 

@@ -65,7 +65,9 @@ function parseMultipart(
       let chunkCount = 0;
       const fileStart = Date.now();
 
-      console.log(`[upload][${requestId}] 파일 #${currentIndex} 수신 시작: "${filename}" (${mimeType})`);
+      console.log(
+        `[upload][${requestId}] 파일 #${currentIndex} 수신 시작: "${filename}" (${mimeType})`,
+      );
 
       fileStream.on("data", (chunk: Buffer) => {
         if (settled) return;
@@ -75,7 +77,9 @@ function parseMultipart(
         chunkCount++;
 
         if (totalSize > MAX_FILE_SIZE) {
-          console.warn(`[upload][${requestId}] 전체 업로드 크기 제한 초과: ${(totalSize / 1024 / 1024).toFixed(2)} MB`);
+          console.warn(
+            `[upload][${requestId}] 전체 업로드 크기 제한 초과: ${(totalSize / 1024 / 1024).toFixed(2)} MB`,
+          );
           rejectOnce(new UploadSizeLimitError());
           fileStream.unpipe(writeStream);
           writeStream.destroy();
@@ -84,12 +88,16 @@ function parseMultipart(
         }
 
         if (chunkCount % 100 === 0) {
-          console.log(`[upload][${requestId}] 파일 #${currentIndex} "${filename}" 진행중: ${(Number(size) / 1024 / 1024).toFixed(2)} MB (청크 ${chunkCount}개)`);
+          console.log(
+            `[upload][${requestId}] 파일 #${currentIndex} "${filename}" 진행중: ${(Number(size) / 1024 / 1024).toFixed(2)} MB (청크 ${chunkCount}개)`,
+          );
         }
       });
 
       fileStream.on("limit", () => {
-        console.warn(`[upload][${requestId}] 파일 #${currentIndex} "${filename}" 크기 제한 초과! 현재 ${(Number(size) / 1024 / 1024).toFixed(2)} MB`);
+        console.warn(
+          `[upload][${requestId}] 파일 #${currentIndex} "${filename}" 크기 제한 초과! 현재 ${(Number(size) / 1024 / 1024).toFixed(2)} MB`,
+        );
         rejectOnce(new UploadSizeLimitError());
       });
 
@@ -102,7 +110,9 @@ function parseMultipart(
           }
 
           const elapsed = Date.now() - fileStart;
-          console.log(`[upload][${requestId}] 파일 #${currentIndex} "${filename}" 저장 완료: ${(Number(size) / 1024 / 1024).toFixed(2)} MB, ${elapsed}ms`);
+          console.log(
+            `[upload][${requestId}] 파일 #${currentIndex} "${filename}" 저장 완료: ${(Number(size) / 1024 / 1024).toFixed(2)} MB, ${elapsed}ms`,
+          );
           files.push({
             originalName: filename,
             storedName,
@@ -112,12 +122,18 @@ function parseMultipart(
           res();
         });
         writeStream.on("error", (err) => {
-          console.error(`[upload][${requestId}] 파일 #${currentIndex} "${filename}" 쓰기 오류:`, err);
+          console.error(
+            `[upload][${requestId}] 파일 #${currentIndex} "${filename}" 쓰기 오류:`,
+            err,
+          );
           rejectOnce(err);
           rej(err);
         });
         fileStream.on("error", (err) => {
-          console.error(`[upload][${requestId}] 파일 #${currentIndex} "${filename}" 스트림 오류:`, err);
+          console.error(
+            `[upload][${requestId}] 파일 #${currentIndex} "${filename}" 스트림 오류:`,
+            err,
+          );
           rejectOnce(err);
           rej(err);
         });
@@ -133,12 +149,16 @@ function parseMultipart(
     busboy.on("finish", async () => {
       if (settled) return;
 
-      console.log(`[upload][${requestId}] busboy 파싱 완료, 파일 ${writes.length}개 쓰기 대기중`);
+      console.log(
+        `[upload][${requestId}] busboy 파싱 완료, 파일 ${writes.length}개 쓰기 대기중`,
+      );
       await Promise.all(writes);
       if (settled) return;
 
       settled = true;
-      console.log(`[upload][${requestId}] 전체 파일 쓰기 완료, 파일 수: ${files.length}`);
+      console.log(
+        `[upload][${requestId}] 전체 파일 쓰기 완료, 파일 수: ${files.length}`,
+      );
       resolve(files);
     });
 
@@ -155,7 +175,9 @@ function parseMultipart(
       return;
     }
 
-    const readable = Readable.fromWeb(body as import("stream/web").ReadableStream);
+    const readable = Readable.fromWeb(
+      body as import("stream/web").ReadableStream,
+    );
     readable.on("error", (err) => {
       console.error(`[upload][${requestId}] 입력 스트림 오류:`, err);
       rejectOnce(toError(err));
@@ -176,8 +198,14 @@ export async function POST(req: NextRequest) {
   );
   try {
     console.log(`[upload][${requestId}] 요청 수신`, new Date().toISOString());
-    console.log(`[upload][${requestId}] content-length:`, req.headers.get("content-length"));
-    console.log(`[upload][${requestId}] content-type:`, req.headers.get("content-type"));
+    console.log(
+      `[upload][${requestId}] content-length:`,
+      req.headers.get("content-length"),
+    );
+    console.log(
+      `[upload][${requestId}] content-type:`,
+      req.headers.get("content-type"),
+    );
     console.log(`[upload][${requestId}] expiry-minutes:`, expiryMinutes);
 
     const contentLength = Number(req.headers.get("content-length"));
@@ -228,7 +256,10 @@ export async function POST(req: NextRequest) {
       code: session.code,
       kind: "file",
       fileCount: session.files.length,
-      totalSize: session.files.reduce((sum, file) => sum + Number(file.size), 0),
+      totalSize: session.files.reduce(
+        (sum, file) => sum + Number(file.size),
+        0,
+      ),
       expiresAt: session.expiresAt,
       files: session.files.map((file) => ({
         originalName: file.originalName,
@@ -251,7 +282,10 @@ export async function POST(req: NextRequest) {
       text: null,
     });
   } catch (err) {
-    console.error(`[upload][${requestId}] 오류 (${Date.now() - startTime}ms 경과):`, err);
+    console.error(
+      `[upload][${requestId}] 오류 (${Date.now() - startTime}ms 경과):`,
+      err,
+    );
     if (code) {
       await rm(path.join(UPLOAD_DIR, code), { recursive: true, force: true });
     }

@@ -57,7 +57,9 @@
   --color-primary-soft-foreground: var(--sys-color-primary-soft-foreground);
   --color-destructive-hover: var(--sys-color-destructive-hover);
   --color-destructive-soft: var(--sys-color-destructive-soft);
-  --color-destructive-soft-foreground: var(--sys-color-destructive-soft-foreground);
+  --color-destructive-soft-foreground: var(
+    --sys-color-destructive-soft-foreground
+  );
   --color-success: var(--sys-color-success);
   --color-success-soft: var(--sys-color-success-soft);
   --color-success-soft-foreground: var(--sys-color-success-soft-foreground);
@@ -187,15 +189,25 @@
     var(--corner-stroke), var(--corner-stroke);
   background-repeat: no-repeat;
   background-position:
-    top left, top left, top right, top right,
-    bottom left, bottom left, bottom right, bottom right;
+    top left,
+    top left,
+    top right,
+    top right,
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
   --corner-l: var(--corner-length, var(--comp-corner-length));
   --corner-w: var(--comp-corner-width);
   background-size:
-    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l),
-    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l),
-    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l),
-    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l);
+    var(--corner-l) var(--corner-w),
+    var(--corner-w) var(--corner-l),
+    var(--corner-l) var(--corner-w),
+    var(--corner-w) var(--corner-l),
+    var(--corner-l) var(--corner-w),
+    var(--corner-w) var(--corner-l),
+    var(--corner-l) var(--corner-w),
+    var(--corner-w) var(--corner-l);
   transition-property: background-size, background-color;
   transition-duration: var(--sys-motion-slow);
   transition-timing-function: var(--sys-ease-emphasized);

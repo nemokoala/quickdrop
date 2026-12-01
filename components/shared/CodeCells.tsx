@@ -13,7 +13,9 @@ export default function CodeCells({
   className,
 }: CodeCellsProps) {
   return (
-    <div className={cn("flex items-center gap-(--comp-code-cell-gap)", className)}>
+    <div
+      className={cn("flex items-center gap-(--comp-code-cell-gap)", className)}
+    >
       <span className="sr-only">{code}</span>
       {code.split("").map((digit, index) => (
         <span

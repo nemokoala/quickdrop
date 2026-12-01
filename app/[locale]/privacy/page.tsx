@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import PageShell from "@/components/layout/PageShell";
-import LegalContent, { type LegalSection } from "@/components/legal/LegalContent";
+import LegalContent, {
+  type LegalSection,
+} from "@/components/legal/LegalContent";
 
 interface LegalPageProps {
   params: Promise<{ locale: string }>;

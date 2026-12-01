@@ -86,11 +86,15 @@ export default function TextUploadForm({
           <span
             className={cn(
               "font-mono text-xs tabular-nums",
-              isTooLarge ? "font-semibold text-destructive" : "text-subtle-foreground",
+              isTooLarge
+                ? "font-semibold text-destructive"
+                : "text-subtle-foreground",
             )}
           >
             {formatBytes(textSize)}
-            {isTooLarge ? t("contentLimit", { maxSize: MAX_TEXT_BYTES_LABEL }) : ""}
+            {isTooLarge
+              ? t("contentLimit", { maxSize: MAX_TEXT_BYTES_LABEL })
+              : ""}
           </span>
         </div>
         <Textarea
@@ -118,7 +122,12 @@ export default function TextUploadForm({
           disabled={isUploading}
           onCheckedChange={onTermsAcceptedChange}
         />
-        <Button onClick={onUpload} disabled={!canUpload} className="w-full" size="lg">
+        <Button
+          onClick={onUpload}
+          disabled={!canUpload}
+          className="w-full"
+          size="lg"
+        >
           {isUploading ? t("uploading") : t("submit")}
           {!isUploading && <ArrowRight />}
         </Button>

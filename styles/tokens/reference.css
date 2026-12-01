@@ -63,11 +63,11 @@
   --ref-amber-700: oklch(0.55 0.13 55);
 
   /* ── Type ──────────────────────────────────────────────────────────── */
-  --ref-font-pretendard: "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR",
-    sans-serif;
-  --ref-font-geist-mono: var(--font-geist-mono), ui-monospace, "SF Mono",
-    Menlo, monospace;
+  --ref-font-pretendard:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --ref-font-geist-mono:
+    var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   --ref-font-size-10: 0.625rem;
   --ref-font-size-12: 0.75rem;

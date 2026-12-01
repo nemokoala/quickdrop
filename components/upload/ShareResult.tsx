@@ -105,10 +105,16 @@ export default function ShareResult({ result, onReset }: ShareResultProps) {
             <span
               className={cn(
                 "mt-0.5 shrink-0 transition-colors",
-                urlCopied ? "text-success" : "text-subtle-foreground group-hover:text-foreground",
+                urlCopied
+                  ? "text-success"
+                  : "text-subtle-foreground group-hover:text-foreground",
               )}
             >
-              {urlCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
+              {urlCopied ? (
+                <Check className="size-4" />
+              ) : (
+                <Copy className="size-4" />
+              )}
             </span>
           </button>
           <p

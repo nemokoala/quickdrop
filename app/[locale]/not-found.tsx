@@ -34,7 +34,9 @@ export default function GlobalNotFound() {
 
         <div className="flex flex-col gap-2">
           <h1 className="text-xl font-bold">{t("pageTitle")}</h1>
-          <p className="text-base text-balance text-muted-foreground">{t("pageDescription")}</p>
+          <p className="text-base text-balance text-muted-foreground">
+            {t("pageDescription")}
+          </p>
         </div>
 
         <Button asChild size="lg">

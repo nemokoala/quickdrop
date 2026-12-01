@@ -17,15 +17,24 @@ export async function POST(req: NextRequest) {
   try {
     body = (await req.json()) as TextUploadPayload;
   } catch {
-    return NextResponse.json({ error: "잘못된 요청 본문입니다." }, { status: 400 });
+    return NextResponse.json(
+      { error: "잘못된 요청 본문입니다." },
+      { status: 400 },
+    );
   }
 
   if (typeof body.content !== "string") {
-    return NextResponse.json({ error: "텍스트 내용을 입력해주세요." }, { status: 400 });
+    return NextResponse.json(
+      { error: "텍스트 내용을 입력해주세요." },
+      { status: 400 },
+    );
   }
 
   if (body.content.trim().length === 0) {
-    return NextResponse.json({ error: "텍스트 내용이 비어 있습니다." }, { status: 400 });
+    return NextResponse.json(
+      { error: "텍스트 내용이 비어 있습니다." },
+      { status: 400 },
+    );
   }
 
   const size = Buffer.byteLength(body.content, "utf8");

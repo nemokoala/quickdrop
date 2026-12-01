@@ -38,14 +38,12 @@ const PALETTE_CLASS = `${START}${COLOR_UTILITY}-(?:${PALETTE}-\\d{2,3}|white|bla
 
 // Tailwind 기본 크기 이름 중 이 프로젝트 토큰에 연결하지 않은 단계.
 // shadcn 이 쓰는 단계(text-xs~xl, rounded-xs~xl, shadow-xs~lg)는 globals.css 에서 토큰으로 연결해 두었다.
-const DEFAULT_SCALE_CLASS =
-  `${START}(?:text-[2-9]xl|${ROUNDED}-[2-4]xl|shadow-(?:2xs|xl|2xl))${END}`;
+const DEFAULT_SCALE_CLASS = `${START}(?:text-[2-9]xl|${ROUNDED}-[2-4]xl|shadow-(?:2xs|xl|2xl))${END}`;
 
 const ARBITRARY_COLOR = `${START}${COLOR_UTILITY}-\\[(?:#|rgba?\\(|hsla?\\(|oklch\\(|oklab\\(|lab\\(|lch\\(|color\\()`;
 
 // 숫자로 시작하는 임의 크기만 본다. `calc(var(--comp-…))` 처럼 토큰을 참조하면 통과한다.
-const ARBITRARY_SCALE =
-  `${START}(?:text-\\[(?:length:)?[\\d.]|${ROUNDED}-\\[[\\d.]|shadow-\\[(?:inset_)?-?[\\d.])`;
+const ARBITRARY_SCALE = `${START}(?:text-\\[(?:length:)?[\\d.]|${ROUNDED}-\\[[\\d.]|shadow-\\[(?:inset_)?-?[\\d.])`;
 
 const PRIMITIVE_TOKEN = "--ref-";
 
@@ -75,5 +73,9 @@ export const designTokenRestrictions = [
 ];
 
 /** 규칙을 거는 파일. Claude Code 훅도 같은 범위를 쓴다. */
-export const designTokenFiles = ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "providers/**/*.{ts,tsx}"];
+export const designTokenFiles = [
+  "app/**/*.{ts,tsx}",
+  "components/**/*.{ts,tsx}",
+  "providers/**/*.{ts,tsx}",
+];
 export const designTokenIgnores = ["app/generated/**"];

@@ -27,7 +27,11 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea
       data-slot="textarea"
-      className={cn(fieldClassName, "scrollbar-thin py-3 leading-relaxed", className)}
+      className={cn(
+        fieldClassName,
+        "scrollbar-thin py-3 leading-relaxed",
+        className,
+      )}
       {...props}
     />
   );

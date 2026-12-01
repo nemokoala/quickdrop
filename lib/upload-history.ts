@@ -32,7 +32,8 @@ function isUploadHistoryItem(value: unknown): value is UploadHistoryItem {
     typeof item.title === "string" &&
     typeof item.detail === "string" &&
     typeof item.totalSize === "number" &&
-    (typeof item.fileCount === "undefined" || typeof item.fileCount === "number")
+    (typeof item.fileCount === "undefined" ||
+      typeof item.fileCount === "number")
   );
 }
 

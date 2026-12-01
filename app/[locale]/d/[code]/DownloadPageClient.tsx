@@ -85,7 +85,11 @@ export default function DownloadPageClient({
                     {formatBytes(text.size)}
                   </p>
                 </div>
-                <Button onClick={handleCopy} size="sm" variant={copied ? "soft" : "default"}>
+                <Button
+                  onClick={handleCopy}
+                  size="sm"
+                  variant={copied ? "soft" : "default"}
+                >
                   {copied ? <Check /> : <Copy />}
                   {copied ? t("copied") : t("copyText")}
                 </Button>

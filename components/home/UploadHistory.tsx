@@ -70,7 +70,9 @@ export default function UploadHistory() {
       <div className="mb-3 flex items-end justify-between gap-3 px-1">
         <div>
           <h2 className="text-sm font-semibold">{t("title")}</h2>
-          <p className="mt-0.5 text-xs text-subtle-foreground">{t("description")}</p>
+          <p className="mt-0.5 text-xs text-subtle-foreground">
+            {t("description")}
+          </p>
         </div>
         <Badge variant="neutral" className="shrink-0">
           {t("recent", { count: items.length })}
@@ -110,7 +112,9 @@ export default function UploadHistory() {
                   </span>
                   <span>{detail}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono">{formatBytes(item.totalSize)}</span>
+                  <span className="font-mono">
+                    {formatBytes(item.totalSize)}
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>{formatSavedAt(item.savedAt, locale)}</span>
                 </div>

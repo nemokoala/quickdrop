@@ -42,27 +42,35 @@ export default function SendTabContent() {
     reset: resetUpload,
   } = useUpload();
 
-  const handleFilesSelected = useCallback((newFiles: File[]) => {
-    setFiles((prev) => {
-      const existing = new Set(prev.map((file) => `${file.name}-${file.size}`));
-      const deduped = newFiles.filter(
-        (file) => !existing.has(`${file.name}-${file.size}`),
-      );
-      const nextFiles = [...prev, ...deduped];
-      const totalSize = nextFiles.reduce((sum, file) => sum + file.size, 0);
+  const handleFilesSelected = useCallback(
+    (newFiles: File[]) => {
+      setFiles((prev) => {
+        const existing = new Set(
+          prev.map((file) => `${file.name}-${file.size}`),
+        );
+        const deduped = newFiles.filter(
+          (file) => !existing.has(`${file.name}-${file.size}`),
+        );
+        const nextFiles = [...prev, ...deduped];
+        const totalSize = nextFiles.reduce((sum, file) => sum + file.size, 0);
 
-      if (totalSize > MAX_FILE_SIZE) {
-        toast.error(t("uploadTooLarge", { maxSize: MAX_FILE_SIZE_LABEL }));
-        return prev;
-      }
+        if (totalSize > MAX_FILE_SIZE) {
+          toast.error(t("uploadTooLarge", { maxSize: MAX_FILE_SIZE_LABEL }));
+          return prev;
+        }
 
-      return nextFiles;
-    });
-  }, [setFiles, t]);
+        return nextFiles;
+      });
+    },
+    [setFiles, t],
+  );
 
-  const handleRemove = useCallback((index: number) => {
-    setFiles((prev) => prev.filter((_, fileIndex) => fileIndex !== index));
-  }, [setFiles]);
+  const handleRemove = useCallback(
+    (index: number) => {
+      setFiles((prev) => prev.filter((_, fileIndex) => fileIndex !== index));
+    },
+    [setFiles],
+  );
 
   const handleReset = useCallback(() => {
     resetDraft();

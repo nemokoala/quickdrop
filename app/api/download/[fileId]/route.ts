@@ -7,7 +7,7 @@ import { Readable } from "stream";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: Promise<{ fileId: string }> }
+  { params }: { params: Promise<{ fileId: string }> },
 ) {
   const { fileId } = await params;
   const id = Number(fileId);
@@ -55,6 +55,9 @@ export async function GET(
       },
     });
   } catch {
-    return NextResponse.json({ error: "File not found on disk" }, { status: 404 });
+    return NextResponse.json(
+      { error: "File not found on disk" },
+      { status: 404 },
+    );
   }
 }

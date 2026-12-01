@@ -76,7 +76,10 @@ export default function FileList({
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-semibold text-muted-foreground">
-              {t("summary", { count: files.length, size: formatBytes(totalSize) })}
+              {t("summary", {
+                count: files.length,
+                size: formatBytes(totalSize),
+              })}
             </span>
             {!isUploading && (
               <Button variant="ghost" size="xs" onClick={onReset}>

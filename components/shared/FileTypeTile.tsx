@@ -13,7 +13,10 @@ function getExtension(fileName: string) {
 }
 
 /** 파일 아이콘 대신 확장자를 네모 안에 적는다. */
-export default function FileTypeTile({ fileName, className }: FileTypeTileProps) {
+export default function FileTypeTile({
+  fileName,
+  className,
+}: FileTypeTileProps) {
   return (
     <span
       aria-hidden="true"

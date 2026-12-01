@@ -29,7 +29,9 @@ export default function HomeFeatures() {
             <p className="text-sm font-semibold">
               {t(`feature${key}Title`, { maxSize: MAX_FILE_SIZE_LABEL })}
             </p>
-            <p className="text-xs text-muted-foreground">{t(`feature${key}Body`)}</p>
+            <p className="text-xs text-muted-foreground">
+              {t(`feature${key}Body`)}
+            </p>
           </div>
         </li>
       ))}

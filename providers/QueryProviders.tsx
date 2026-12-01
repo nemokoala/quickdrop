@@ -15,7 +15,7 @@ export default function QueryProviders({
     () =>
       new QueryClient({
         defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
-      })
+      }),
   );
 
   return (

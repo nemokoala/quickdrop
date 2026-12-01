@@ -128,20 +128,40 @@
 
   --sys-color-primary: var(--ref-cobalt-500);
   --sys-color-primary-hover: var(--ref-cobalt-400);
-  --sys-color-primary-soft: color-mix(in oklch, var(--ref-cobalt-500) 16%, transparent);
-  --sys-color-primary-soft-hover: color-mix(in oklch, var(--ref-cobalt-500) 24%, transparent);
+  --sys-color-primary-soft: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 16%,
+    transparent
+  );
+  --sys-color-primary-soft-hover: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 24%,
+    transparent
+  );
   --sys-color-primary-soft-foreground: var(--ref-cobalt-300);
   --sys-color-primary-foreground: var(--ref-ink-0);
 
   --sys-color-success: var(--ref-mint-400);
-  --sys-color-success-soft: color-mix(in oklch, var(--ref-mint-500) 14%, transparent);
+  --sys-color-success-soft: color-mix(
+    in oklch,
+    var(--ref-mint-500) 14%,
+    transparent
+  );
   --sys-color-success-soft-foreground: var(--ref-mint-300);
   --sys-color-destructive: var(--ref-coral-400);
-  --sys-color-destructive-soft: color-mix(in oklch, var(--ref-coral-500) 14%, transparent);
+  --sys-color-destructive-soft: color-mix(
+    in oklch,
+    var(--ref-coral-500) 14%,
+    transparent
+  );
   --sys-color-destructive-soft-foreground: var(--ref-coral-400);
   --sys-color-destructive-hover: var(--ref-coral-400);
   --sys-color-warning: var(--ref-amber-400);
-  --sys-color-warning-soft: color-mix(in oklch, var(--ref-amber-400) 12%, transparent);
+  --sys-color-warning-soft: color-mix(
+    in oklch,
+    var(--ref-amber-400) 12%,
+    transparent
+  );
 
   --sys-color-ring: var(--ref-cobalt-400);
   --sys-color-grid: color-mix(in oklch, var(--ref-ink-400) 8%, transparent);
