@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { X } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Info, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const FALLBACK_BASE_URL = "https://nemodrop.nemokoala.com";
@@ -42,36 +41,31 @@ export default function MigrationNotice() {
   const siteUrl = getDisplaySiteUrl(baseUrl);
 
   return (
-    <div className="relative -mt-7 mb-7 rounded-lg border border-primary/30 bg-card/80 px-4 py-3.5 shadow-sm ring-1 ring-primary/10">
-      <div className="flex flex-col flex-wrap items-center justify-center gap-2.5 text-center">
-        <Badge
-          variant="secondary"
-          className="border-primary/30 bg-primary/15 font-medium text-foreground"
-        >
-          {t("migrationBadge")}
-        </Badge>
-        <div className="flex max-w-full flex-col gap-1.5 text-sm leading-relaxed sm:text-base">
-          <p className="text-pretty text-foreground">
-            {t("migrationNoticeLead")}
-            <span className="mx-1 inline-block max-w-full break-all font-mono text-sm font-semibold text-primary sm:text-base">
-              {siteUrl}
-            </span>
-            {t("migrationNoticeTail")}
-          </p>
-          <p className="text-pretty text-sm text-foreground/80">
-            {t("migrationExpiry")}
-          </p>
-        </div>
+    <div
+      role="status"
+      className="relative mb-4 flex gap-3 rounded-lg border border-primary/25 bg-primary-soft py-3.5 pr-10 pl-4 animate-in fade-in slide-in-from-top-1"
+    >
+      <Info className="mt-0.5 size-4 shrink-0 text-primary" />
+      <div className="flex min-w-0 flex-col gap-1 text-sm">
+        <p className="font-semibold text-foreground">{t("migrationBadge")}</p>
+        <p className="text-pretty text-muted-foreground">
+          {t("migrationNoticeLead")}
+          <span className="mx-0.5 font-mono font-semibold break-all text-primary-soft-foreground">
+            {siteUrl}
+          </span>
+          {t("migrationNoticeTail")}
+        </p>
+        <p className="text-xs text-subtle-foreground">{t("migrationExpiry")}</p>
       </div>
       <Button
         type="button"
         variant="ghost"
         size="icon-xs"
-        className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
+        className="absolute top-2.5 right-2.5"
         onClick={() => setIsVisible(false)}
         aria-label={t("migrationDismiss")}
       >
-        <X className="h-3.5 w-3.5" />
+        <X />
       </Button>
     </div>
   );

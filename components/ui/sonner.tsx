@@ -11,11 +11,11 @@ import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+  const { resolvedTheme } = useTheme()
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={(resolvedTheme ?? "system") as ToasterProps["theme"]}
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,
@@ -26,10 +26,16 @@ const Toaster = ({ ...props }: ToasterProps) => {
       }}
       style={
         {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
+          "--normal-bg": "var(--sys-color-popover)",
+          "--normal-text": "var(--sys-color-foreground)",
+          "--normal-border": "var(--sys-color-border)",
+          "--success-bg": "var(--sys-color-popover)",
+          "--success-text": "var(--sys-color-success-soft-foreground)",
+          "--success-border": "var(--sys-color-border)",
+          "--error-bg": "var(--sys-color-popover)",
+          "--error-text": "var(--sys-color-destructive-soft-foreground)",
+          "--error-border": "var(--sys-color-border)",
+          "--border-radius": "var(--sys-radius-tile)",
         } as React.CSSProperties
       }
       {...props}

@@ -27,3 +27,7 @@ export function formatExpiry(expiresAt: string, locale = "ko"): string {
 
   return `${minutes}분 후 만료`;
 }
+
+export function isExpired(expiresAt: string): boolean {
+  return new Date(expiresAt).getTime() <= Date.now();
+}

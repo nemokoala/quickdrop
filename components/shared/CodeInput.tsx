@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { X } from "lucide-react";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { ArrowRight, Delete } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   InputOTP,
@@ -25,10 +26,11 @@ export default function CodeInput({
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("CodeInput");
+  const isComplete = code.length === 6;
 
   const handleGo = (event?: FormEvent) => {
     event?.preventDefault();
-    if (code.length === 6) {
+    if (isComplete) {
       router.push(`/${locale}/d/${code}`);
     }
   };
@@ -36,45 +38,45 @@ export default function CodeInput({
   return (
     <form
       onSubmit={handleGo}
-      className={cn("flex flex-col items-center gap-4", className)}
+      className={cn("flex flex-col items-center gap-5", className)}
     >
-      <div className="relative flex items-center gap-2">
-        <InputOTP
-          maxLength={6}
-          value={code}
-          onChange={setCode}
-          autoFocus={autoFocus}
-        >
+      <InputOTP
+        maxLength={6}
+        value={code}
+        onChange={setCode}
+        autoFocus={autoFocus}
+        pattern={REGEXP_ONLY_DIGITS}
+        inputMode="numeric"
+        containerClassName="justify-center"
+      >
+        <InputOTPGroup>
           {[0, 1, 2, 3, 4, 5].map((index) => (
-            <InputOTPGroup key={index}>
-              <InputOTPSlot
-                index={index}
-                className="h-12 w-12 bg-background text-lg font-mono outline-black"
-              />
-            </InputOTPGroup>
+            <InputOTPSlot key={index} index={index} />
           ))}
-        </InputOTP>
+        </InputOTPGroup>
+      </InputOTP>
+
+      <div className="flex w-full gap-2">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={!isComplete}
+          className="flex-1"
+        >
+          {t("open")}
+          <ArrowRight />
+        </Button>
         <Button
           type="button"
-          variant="ghost"
-          size="icon"
+          variant="outline"
+          size="icon-lg"
           onClick={() => setCode("")}
-          className={cn(
-            "absolute -right-10 top-1/2 h-8 w-8 -translate-y-1/2 rounded-full transition-opacity hover:bg-muted-foreground/10 active:bg-muted-foreground/20 dark:hover:bg-muted-foreground/30 dark:active:bg-muted-foreground/40",
-            code.length === 0 ? "pointer-events-none opacity-0" : "opacity-100",
-          )}
+          disabled={code.length === 0}
           aria-label={t("clear")}
         >
-          <X className="h-4 w-4" />
+          <Delete />
         </Button>
       </div>
-      <Button
-        type="submit"
-        disabled={code.length !== 6}
-        className="mt-4 h-11 w-full font-semibold"
-      >
-        {t("open")}
-      </Button>
     </form>
   );
 }

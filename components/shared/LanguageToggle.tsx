@@ -2,8 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
 export default function LanguageToggle() {
   const locale = useLocale() as AppLocale;
@@ -21,21 +21,32 @@ export default function LanguageToggle() {
 
   return (
     <div
-      className="mx-auto mt-4 inline-flex rounded-full border bg-background/80 p-1 text-xs shadow-sm"
+      role="group"
       aria-label={t("label")}
+      className="flex h-(--comp-control-h-sm) items-center gap-0.5 rounded-(--comp-control-radius) bg-muted p-0.5 ring-1 ring-border ring-inset"
     >
-      {routing.locales.map((item) => (
-        <Button
-          key={item}
-          type="button"
-          variant={item === locale ? "default" : "ghost"}
-          size="sm"
-          className="h-7 rounded-full px-3 text-xs"
-          onClick={() => switchLocale(item)}
-        >
-          {item.toUpperCase()}
-        </Button>
-      ))}
+      {routing.locales.map((item) => {
+        const isActive = item === locale;
+
+        return (
+          <button
+            key={item}
+            type="button"
+            lang={item}
+            aria-pressed={isActive}
+            title={t(item)}
+            onClick={() => switchLocale(item)}
+            className={cn(
+              "h-full cursor-pointer rounded-[calc(var(--comp-control-radius)-2px)] px-2.5 font-mono text-xs font-semibold tracking-wide transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              isActive
+                ? "bg-card text-foreground shadow-xs ring-1 ring-border"
+                : "text-subtle-foreground hover:text-foreground",
+            )}
+          >
+            {item.toUpperCase()}
+          </button>
+        );
+      })}
     </div>
   );
 }

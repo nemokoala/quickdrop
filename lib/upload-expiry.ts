@@ -40,3 +40,28 @@ export function formatUploadExpiryMinutes(
 
   return `${hours}시간 ${remainingMinutes}분`;
 }
+
+/** 선택 칩처럼 좁은 곳에 쓰는 짧은 표기 (30분 · 1.5시간 / 30m · 1.5h) */
+export function formatUploadExpiryShort(
+  minutes: number,
+  locale = "ko",
+): string {
+  const safeMinutes = clampUploadExpiryMinutes(minutes);
+
+  if (safeMinutes < 60) {
+    return locale === "en" ? `${safeMinutes}m` : `${safeMinutes}분`;
+  }
+
+  const hours = safeMinutes / 60;
+  return locale === "en" ? `${hours}h` : `${hours}시간`;
+}
+
+export const UPLOAD_EXPIRY_OPTIONS = Array.from(
+  {
+    length:
+      (MAX_UPLOAD_EXPIRY_MINUTES - MIN_UPLOAD_EXPIRY_MINUTES) /
+        UPLOAD_EXPIRY_STEP_MINUTES +
+      1,
+  },
+  (_, index) => MIN_UPLOAD_EXPIRY_MINUTES + index * UPLOAD_EXPIRY_STEP_MINUTES,
+);
