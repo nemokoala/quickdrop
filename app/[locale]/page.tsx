@@ -16,47 +16,45 @@ export default function HomePage() {
   const t = useTranslations("Home");
 
   return (
-    <PageShell className="mx-auto grid max-w-6xl gap-8 px-4 pt-4 pb-16 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_30rem] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 lg:pt-14">
-      {/* 모바일: 소개 → 패널 → 기능 / 데스크톱: 왼쪽 소개·기능, 오른쪽 패널 */}
-      <div className="lg:col-start-1 lg:row-start-1">
+    <PageShell className="mx-auto max-w-xl px-4 pt-4 pb-16 sm:px-8 sm:pt-8 lg:pt-14">
+      {/* 한 열 가운데 배치: 소개 → 폼 → 기능 설명. 모바일과 데스크톱 순서가 같다. */}
+      <div className="flex flex-col gap-10">
         <HomeHero />
-      </div>
 
-      <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <Suspense fallback={null}>
-          <MigrationNotice />
-        </Suspense>
+        <div className="min-w-0">
+          <Suspense fallback={null}>
+            <MigrationNotice />
+          </Suspense>
 
-        <Tabs
-          defaultValue="send"
-          className="gap-0 rounded-(--comp-panel-radius) border border-border bg-card shadow-sm"
-        >
-          <div className="border-b border-border-subtle p-2">
-            <TabsList className="w-full">
-              <TabsTrigger value="send">
-                <ArrowUpFromLine />
-                {t("sendTab")}
-              </TabsTrigger>
-              <TabsTrigger value="receive">
-                <ArrowDownToLine />
-                {t("receiveTab")}
-              </TabsTrigger>
-            </TabsList>
-          </div>
+          <Tabs
+            defaultValue="send"
+            className="gap-0 rounded-(--comp-panel-radius) border border-border bg-card shadow-sm"
+          >
+            <div className="border-b border-border-subtle p-2">
+              <TabsList className="w-full">
+                <TabsTrigger value="send">
+                  <ArrowUpFromLine />
+                  {t("sendTab")}
+                </TabsTrigger>
+                <TabsTrigger value="receive">
+                  <ArrowDownToLine />
+                  {t("receiveTab")}
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
-          <TabsContent value="send" className="p-(--comp-panel-padding)">
-            <SendTabContent />
-          </TabsContent>
+            <TabsContent value="send" className="p-(--comp-panel-padding)">
+              <SendTabContent />
+            </TabsContent>
 
-          <TabsContent value="receive" className="p-(--comp-panel-padding)">
-            <ReceiveTabContent />
-          </TabsContent>
-        </Tabs>
+            <TabsContent value="receive" className="p-(--comp-panel-padding)">
+              <ReceiveTabContent />
+            </TabsContent>
+          </Tabs>
 
-        <UploadHistory />
-      </div>
+          <UploadHistory />
+        </div>
 
-      <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
         <HomeFeatures />
       </div>
     </PageShell>
