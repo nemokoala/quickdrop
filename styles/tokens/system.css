@@ -56,9 +56,7 @@
 
   /* ── Utility ───────────────────────────────────────────────────────── */
   --sys-color-ring: var(--ref-cobalt-500);
-  --sys-color-grid: color-mix(in oklch, var(--ref-ink-500) 13%, transparent);
   --sys-color-scrim: color-mix(in oklch, var(--ref-ink-1000) 40%, transparent);
-  --sys-color-glow: color-mix(in oklch, var(--ref-cobalt-400) 22%, transparent);
   --sys-color-qr: var(--ref-ink-0);
   --sys-color-qr-foreground: var(--ref-ink-1000);
 
@@ -67,14 +65,12 @@
     color-mix(in oklch, var(--ref-ink-900) 7%, transparent);
   --sys-shadow-raised:
     0 1px 2px color-mix(in oklch, var(--ref-ink-900) 5%, transparent),
-    0 4px 12px -2px color-mix(in oklch, var(--ref-ink-900) 6%, transparent),
-    0 24px 48px -20px color-mix(in oklch, var(--ref-ink-900) 16%, transparent);
+    0 4px 12px -2px color-mix(in oklch, var(--ref-ink-900) 6%, transparent);
   --sys-shadow-overlay:
     0 4px 12px color-mix(in oklch, var(--ref-ink-1000) 8%, transparent),
     0 32px 64px -16px color-mix(in oklch, var(--ref-ink-1000) 28%, transparent);
   --sys-shadow-brand:
     0 1px 2px color-mix(in oklch, var(--ref-cobalt-900) 22%, transparent),
-    0 8px 20px -8px color-mix(in oklch, var(--ref-cobalt-600) 60%, transparent),
     inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 18%, transparent);
 
   /* ── Radius ────────────────────────────────────────────────────────── */
@@ -86,10 +82,10 @@
   --sys-radius-pill: var(--ref-radius-full);
 
   /* ── Typography ────────────────────────────────────────────────────── */
-  --sys-font-sans: var(--ref-font-pretendard);
-  --sys-font-mono: var(--ref-font-geist-mono);
+  --sys-font-sans: var(--ref-font-plex-sans);
+  --sys-font-mono: var(--ref-font-plex-mono);
 
-  --sys-text-display: clamp(2.25rem, 1.55rem + 2.4vw, 3.5rem);
+  --sys-text-display: clamp(2rem, 1.5rem + 1.8vw, 3rem);
   --sys-text-title: var(--ref-font-size-22);
   --sys-text-heading: var(--ref-font-size-17);
   --sys-text-body: var(--ref-font-size-15);
@@ -164,21 +160,17 @@
   );
 
   --sys-color-ring: var(--ref-cobalt-400);
-  --sys-color-grid: color-mix(in oklch, var(--ref-ink-400) 8%, transparent);
   --sys-color-scrim: color-mix(in oklch, var(--ref-ink-1000) 72%, transparent);
-  --sys-color-glow: color-mix(in oklch, var(--ref-cobalt-500) 18%, transparent);
 
   --sys-shadow-xs: 0 1px 2px 0 color-mix(in oklch, black 30%, transparent);
   --sys-shadow-raised:
     inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 4%, transparent),
-    0 1px 2px color-mix(in oklch, black 40%, transparent),
-    0 24px 48px -20px color-mix(in oklch, black 60%, transparent);
+    0 1px 2px color-mix(in oklch, black 40%, transparent);
   --sys-shadow-overlay:
     inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 5%, transparent),
     0 32px 64px -16px color-mix(in oklch, black 70%, transparent);
   --sys-shadow-brand:
     0 1px 2px color-mix(in oklch, black 40%, transparent),
-    0 8px 24px -8px color-mix(in oklch, var(--ref-cobalt-500) 55%, transparent),
     inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 16%, transparent);
 }
 

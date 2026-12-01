@@ -53,21 +53,16 @@ export default function LegalContent({
         <h1 className={cn("font-bold", isPage ? "text-display" : "text-xl")}>
           {title}
         </h1>
-        <p className="font-mono text-xs text-subtle-foreground">{updatedAt}</p>
+        <p className="text-xs text-subtle-foreground">{updatedAt}</p>
       </div>
 
       <ol className="flex flex-col gap-7">
-        {sections.map((section, index) => (
+        {sections.map((section) => (
           <li
             key={section.title}
             className="flex flex-col gap-2.5 border-t border-border-subtle pt-6 first:border-t-0 first:pt-0"
           >
-            <h2 className="flex items-baseline gap-3 text-lg font-semibold">
-              <span className="font-mono text-xs font-semibold text-primary tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {section.title}
-            </h2>
+            <h2 className="text-lg font-semibold">{section.title}</h2>
             {section.body.map((paragraph) => (
               <p
                 key={paragraph}

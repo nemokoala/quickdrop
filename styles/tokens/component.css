@@ -39,13 +39,6 @@
   --comp-icon-tile: 2.5rem;
   --comp-icon-tile-sm: 2rem;
 
-  /* Status dot · 히어로 배지의 "작동 중" 네모 점 */
-  --comp-status-dot: 0.5rem;
-  --comp-status-dot-radius: 2px;
-
-  /* Canvas · 배경 모눈 한 칸 */
-  --comp-grid-cell: 2.5rem;
-
   /* Layout */
   --comp-header-h: 4rem;
   --comp-qr-size: 8.5rem;
@@ -55,6 +48,5 @@
   :root {
     --comp-panel-padding: 1.5rem;
     --comp-dropzone-min-h: 13.5rem;
-    --comp-grid-cell: 3rem;
   }
 }
