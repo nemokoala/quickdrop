@@ -1,28 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NemoDrop file transfer icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NemoDrop">
+  <!-- 모눈 배경 위의 문서 한 장과 보내기·받기 화살표.
+       화살표는 앱의 두 탭(공유하기 ↑ · 가져오기 ↓)과 같은 방향이다.
+       색은 디자인 토큰의 원시 값과 같다 — 배경 cobalt-500 → 700, ↑ cobalt-600, ↓ mint-500, 접힌 모서리 cobalt-300. -->
   <defs>
-    <linearGradient id="bg" x1="86" x2="426" y1="74" y2="438" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#00C2A8" />
-      <stop offset="0.52" stop-color="#1677FF" />
-      <stop offset="1" stop-color="#21325B" />
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4577F7" />
+      <stop offset="1" stop-color="#214BC4" />
     </linearGradient>
-    <linearGradient id="file" x1="166" x2="336" y1="130" y2="358" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" />
-      <stop offset="1" stop-color="#DCEAFF" />
-    </linearGradient>
-    <filter id="shadow" x="80" y="76" width="352" height="368" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feDropShadow dx="0" dy="18" flood-color="#062047" flood-opacity="0.28" stdDeviation="18" />
-    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="2" />
+    </pattern>
+    <clipPath id="shape">
+      <rect width="512" height="512" rx="112" />
+    </clipPath>
   </defs>
 
-  <rect width="512" height="512" rx="112" fill="url(#bg)" />
-  <path fill="#FFFFFF" fill-opacity="0.16" d="M84 190c56-88 154-132 252-98 55 19 96 59 119 111v197a112 112 0 0 1-112 112H112A112 112 0 0 1 0 400v-78c16-48 42-92 84-132Z" />
-
-  <g filter="url(#shadow)">
-    <path fill="url(#file)" d="M171 100h118l82 82v206a24 24 0 0 1-24 24H171a24 24 0 0 1-24-24V124a24 24 0 0 1 24-24Z" />
-    <path fill="#BBD3FF" d="M289 100v58a24 24 0 0 0 24 24h58l-82-82Z" />
-    <path fill="#0B5DCE" d="M256 213a18 18 0 0 1 18 18v72l20-20a18 18 0 1 1 26 26l-51 51a18 18 0 0 1-26 0l-51-51a18 18 0 0 1 26-26l20 20v-72a18 18 0 0 1 18-18Z" />
-    <path fill="#0B5DCE" fill-opacity="0.18" d="M198 367h116a14 14 0 1 1 0 28H198a14 14 0 1 1 0-28Z" />
+  <g clip-path="url(#shape)">
+    <rect width="512" height="512" fill="url(#bg)" />
+    <rect width="512" height="512" fill="url(#grid)" />
   </g>
 
-  <path fill="#FFFFFF" fill-opacity="0.9" d="M112 250a17 17 0 0 1 17-17h46a17 17 0 0 1 0 34h-5l18 18a17 17 0 0 1-24 24l-47-47a17 17 0 0 1-5-12Zm288 0a17 17 0 0 1-5 12l-47 47a17 17 0 0 1-24-24l18-18h-5a17 17 0 0 1 0-34h46a17 17 0 0 1 17 17Z" />
+  <!-- 문서 너비 256(가운데 정렬), 두 화살표 간격 96 -->
+  <path d="M158 100H312L384 172V386a30 30 0 0 1-30 30H158a30 30 0 0 1-30-30V130a30 30 0 0 1 30-30Z" fill="#FFFFFF" />
+  <path d="M312 100v52a20 20 0 0 0 20 20h52Z" fill="#92B7FF" />
+
+  <g fill="none" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M208 340V218M177 249l31-31 31 31" stroke="#2D5DE7" />
+    <path d="M304 216V338M273 307l31 31 31-31" stroke="#00B69B" />
+  </g>
 </svg>

@@ -52,7 +52,8 @@ export async function generateMetadata({
     icons: {
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
       shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
-      apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      // iOS 홈 화면은 SVG 를 쓰지 못하고 모서리를 스스로 둥글게 깎는다. 꽉 찬 사각형 PNG 를 준다.
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
   };
 }
