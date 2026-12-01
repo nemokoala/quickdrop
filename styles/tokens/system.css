@@ -1,0 +1,172 @@
+/* ==========================================================================
+ * Tier 2 · System tokens  (--sys-*)
+ * --------------------------------------------------------------------------
+ * 역할(semantic) 이름. "무엇에 쓰는지"를 말한다.
+ * 테마(라이트/다크)는 이 계층에서만 갈라진다 — 컴포넌트는 테마를 모른다.
+ *
+ * 색 이름은 shadcn/ui 와 같다(--sys-color-primary ↔ bg-primary). 그래서 shadcn 컴포넌트를
+ * 들여와도 고칠 것이 없다. X 위에 얹는 글자는 X-foreground, 옅은 배경은 X-soft 로 짓는다.
+ * 반경·그림자·글자 크기는 역할 이름(control, raised, label …)으로 두고,
+ * globals.css 의 @theme 에서 Tailwind 표준 이름(rounded-md, shadow-sm, text-sm …)으로 연결한다.
+ * ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ── Surface · 면 ────────────────────────────────────────────────────
+   * background 페이지 · card 패널 · popover 대화상자·토스트
+   * muted 우묵한 면(입력칸·트랙) · accent hover 면 (shadcn 관례: 브랜드 색이 아니다) */
+  --sys-color-background: var(--ref-ink-50);
+  --sys-color-card: var(--ref-ink-0);
+  --sys-color-muted: var(--ref-ink-50);
+  --sys-color-accent: var(--ref-ink-100);
+  --sys-color-popover: var(--ref-ink-0);
+  --sys-color-inverse: var(--ref-ink-900);
+
+  /* ── Foreground · 글자·아이콘 ──────────────────────────────────────── */
+  --sys-color-foreground: var(--ref-ink-950);
+  --sys-color-muted-foreground: var(--ref-ink-600);
+  --sys-color-subtle-foreground: var(--ref-ink-500);
+  --sys-color-inverse-foreground: var(--ref-ink-25);
+
+  /* ── Border · 테두리·구분선 ────────────────────────────────────────── */
+  --sys-color-border-subtle: var(--ref-ink-150);
+  --sys-color-border: var(--ref-ink-200);
+  --sys-color-border-strong: var(--ref-ink-300);
+
+  /* ── Primary · 브랜드 (주요 행동 하나에만) ─────────────────────────── */
+  --sys-color-primary: var(--ref-cobalt-600);
+  --sys-color-primary-hover: var(--ref-cobalt-700);
+  --sys-color-primary-soft: var(--ref-cobalt-50);
+  --sys-color-primary-soft-hover: var(--ref-cobalt-100);
+  --sys-color-primary-soft-foreground: var(--ref-cobalt-700);
+  --sys-color-primary-foreground: var(--ref-ink-0);
+
+  /* ── Status ────────────────────────────────────────────────────────── */
+  --sys-color-success: var(--ref-mint-600);
+  --sys-color-success-soft: var(--ref-mint-50);
+  --sys-color-success-soft-foreground: var(--ref-mint-700);
+  --sys-color-destructive: var(--ref-coral-600);
+  --sys-color-destructive-soft: var(--ref-coral-50);
+  --sys-color-destructive-soft-foreground: var(--ref-coral-700);
+  --sys-color-destructive-foreground: var(--ref-ink-0);
+  --sys-color-destructive-hover: var(--ref-coral-700);
+  --sys-color-warning: var(--ref-amber-600);
+  --sys-color-warning-soft: var(--ref-amber-50);
+
+  /* ── Utility ───────────────────────────────────────────────────────── */
+  --sys-color-ring: var(--ref-cobalt-500);
+  --sys-color-grid: color-mix(in oklch, var(--ref-ink-500) 13%, transparent);
+  --sys-color-scrim: color-mix(in oklch, var(--ref-ink-1000) 40%, transparent);
+  --sys-color-glow: color-mix(in oklch, var(--ref-cobalt-400) 22%, transparent);
+  --sys-color-qr: var(--ref-ink-0);
+  --sys-color-qr-foreground: var(--ref-ink-1000);
+
+  /* ── Elevation ─────────────────────────────────────────────────────── */
+  --sys-shadow-xs: 0 1px 2px 0
+    color-mix(in oklch, var(--ref-ink-900) 7%, transparent);
+  --sys-shadow-raised:
+    0 1px 2px color-mix(in oklch, var(--ref-ink-900) 5%, transparent),
+    0 4px 12px -2px color-mix(in oklch, var(--ref-ink-900) 6%, transparent),
+    0 24px 48px -20px color-mix(in oklch, var(--ref-ink-900) 16%, transparent);
+  --sys-shadow-overlay:
+    0 4px 12px color-mix(in oklch, var(--ref-ink-1000) 8%, transparent),
+    0 32px 64px -16px color-mix(in oklch, var(--ref-ink-1000) 28%, transparent);
+  --sys-shadow-brand:
+    0 1px 2px color-mix(in oklch, var(--ref-cobalt-900) 22%, transparent),
+    0 8px 20px -8px color-mix(in oklch, var(--ref-cobalt-600) 60%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 18%, transparent);
+
+  /* ── Radius ────────────────────────────────────────────────────────── */
+  --sys-radius-xs: var(--ref-radius-4);
+  --sys-radius-sm: var(--ref-radius-6);
+  --sys-radius-control: var(--ref-radius-10);
+  --sys-radius-tile: var(--ref-radius-12);
+  --sys-radius-panel: var(--ref-radius-16);
+  --sys-radius-pill: var(--ref-radius-full);
+
+  /* ── Typography ────────────────────────────────────────────────────── */
+  --sys-font-sans: var(--ref-font-pretendard);
+  --sys-font-mono: var(--ref-font-geist-mono);
+
+  --sys-text-display: clamp(2.25rem, 1.55rem + 2.4vw, 3.5rem);
+  --sys-text-title: var(--ref-font-size-22);
+  --sys-text-heading: var(--ref-font-size-17);
+  --sys-text-body: var(--ref-font-size-15);
+  --sys-text-label: var(--ref-font-size-13);
+  --sys-text-caption: var(--ref-font-size-12);
+  --sys-text-micro: var(--ref-font-size-10);
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  --sys-motion-fast: var(--ref-duration-120);
+  --sys-motion-base: var(--ref-duration-200);
+  --sys-motion-slow: var(--ref-duration-320);
+  --sys-ease-standard: var(--ref-ease-out-quart);
+  --sys-ease-emphasized: var(--ref-ease-spring);
+}
+
+/* ── Dark ────────────────────────────────────────────────────────────── *
+ * 같은 이름, 다른 값. 컴포넌트 코드는 한 줄도 바뀌지 않는다.            */
+.dark {
+  color-scheme: dark;
+
+  --sys-color-background: var(--ref-ink-1000);
+  --sys-color-card: var(--ref-ink-925);
+  --sys-color-muted: var(--ref-ink-950);
+  --sys-color-accent: var(--ref-ink-850);
+  --sys-color-popover: var(--ref-ink-900);
+  --sys-color-inverse: var(--ref-ink-50);
+
+  --sys-color-foreground: var(--ref-ink-50);
+  --sys-color-muted-foreground: var(--ref-ink-400);
+  --sys-color-subtle-foreground: var(--ref-ink-500);
+  --sys-color-inverse-foreground: var(--ref-ink-950);
+
+  --sys-color-border-subtle: var(--ref-ink-850);
+  --sys-color-border: var(--ref-ink-800);
+  --sys-color-border-strong: var(--ref-ink-700);
+
+  --sys-color-primary: var(--ref-cobalt-500);
+  --sys-color-primary-hover: var(--ref-cobalt-400);
+  --sys-color-primary-soft: color-mix(in oklch, var(--ref-cobalt-500) 16%, transparent);
+  --sys-color-primary-soft-hover: color-mix(in oklch, var(--ref-cobalt-500) 24%, transparent);
+  --sys-color-primary-soft-foreground: var(--ref-cobalt-300);
+  --sys-color-primary-foreground: var(--ref-ink-0);
+
+  --sys-color-success: var(--ref-mint-400);
+  --sys-color-success-soft: color-mix(in oklch, var(--ref-mint-500) 14%, transparent);
+  --sys-color-success-soft-foreground: var(--ref-mint-300);
+  --sys-color-destructive: var(--ref-coral-400);
+  --sys-color-destructive-soft: color-mix(in oklch, var(--ref-coral-500) 14%, transparent);
+  --sys-color-destructive-soft-foreground: var(--ref-coral-400);
+  --sys-color-destructive-hover: var(--ref-coral-400);
+  --sys-color-warning: var(--ref-amber-400);
+  --sys-color-warning-soft: color-mix(in oklch, var(--ref-amber-400) 12%, transparent);
+
+  --sys-color-ring: var(--ref-cobalt-400);
+  --sys-color-grid: color-mix(in oklch, var(--ref-ink-400) 8%, transparent);
+  --sys-color-scrim: color-mix(in oklch, var(--ref-ink-1000) 72%, transparent);
+  --sys-color-glow: color-mix(in oklch, var(--ref-cobalt-500) 18%, transparent);
+
+  --sys-shadow-xs: 0 1px 2px 0 color-mix(in oklch, black 30%, transparent);
+  --sys-shadow-raised:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 4%, transparent),
+    0 1px 2px color-mix(in oklch, black 40%, transparent),
+    0 24px 48px -20px color-mix(in oklch, black 60%, transparent);
+  --sys-shadow-overlay:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 5%, transparent),
+    0 32px 64px -16px color-mix(in oklch, black 70%, transparent);
+  --sys-shadow-brand:
+    0 1px 2px color-mix(in oklch, black 40%, transparent),
+    0 8px 24px -8px color-mix(in oklch, var(--ref-cobalt-500) 55%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 16%, transparent);
+}
+
+/* 움직임을 줄이도록 설정한 사용자는 토큰 한 곳에서 일괄 처리 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sys-motion-fast: 0ms;
+    --sys-motion-base: 0ms;
+    --sys-motion-slow: 0ms;
+  }
+}

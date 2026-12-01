@@ -1,0 +1,60 @@
+/* ==========================================================================
+ * Tier 3 · Component tokens  (--comp-*)
+ * --------------------------------------------------------------------------
+ * 특정 컴포넌트의 치수·모양. system 토큰을 조합하거나 고유한 크기를 둔다.
+ * 마크업에서는 h-(--comp-control-h-md) 처럼 Tailwind 의 CSS 변수 문법으로 쓴다.
+ * ========================================================================== */
+
+:root {
+  /* Control · 버튼·입력 높이 (터치 영역 40px 이상) */
+  --comp-control-h-sm: 2rem;
+  --comp-control-h-md: 2.5rem;
+  --comp-control-h-lg: 3rem;
+  --comp-control-radius: var(--sys-radius-control);
+
+  /* Panel · 메인 카드 */
+  --comp-panel-radius: var(--sys-radius-panel);
+  --comp-panel-padding: 1.25rem;
+
+  /* Code cell · 6자리 코드 한 칸 = 네모 하나 (화면 폭에 따라 유동) */
+  --comp-code-cell-size: clamp(2rem, 9.5vw, 3.25rem);
+  --comp-code-cell-size-sm: 2rem;
+  --comp-code-cell-gap: clamp(0.25rem, 1.2vw, 0.5rem);
+  --comp-code-cell-radius: var(--sys-radius-control);
+  --comp-code-cell-font: clamp(1.125rem, 4.4vw, 1.625rem);
+
+  /* Corner frame · 뷰파인더처럼 네 모서리만 그리는 테두리 */
+  --comp-corner-length: 1.125rem;
+  --comp-corner-length-active: 2rem;
+  --comp-corner-width: 2px;
+
+  /* Dropzone */
+  --comp-dropzone-min-h: 12rem;
+
+  /* Slider */
+  --comp-slider-track-h: 6px;
+  --comp-slider-thumb: 1.25rem;
+
+  /* Icon tile · 아이콘을 담는 작은 네모 */
+  --comp-icon-tile: 2.5rem;
+  --comp-icon-tile-sm: 2rem;
+
+  /* Status dot · 히어로 배지의 "작동 중" 네모 점 */
+  --comp-status-dot: 0.5rem;
+  --comp-status-dot-radius: 2px;
+
+  /* Canvas · 배경 모눈 한 칸 */
+  --comp-grid-cell: 2.5rem;
+
+  /* Layout */
+  --comp-header-h: 4rem;
+  --comp-qr-size: 8.5rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --comp-panel-padding: 1.5rem;
+    --comp-dropzone-min-h: 13.5rem;
+    --comp-grid-cell: 3rem;
+  }
+}

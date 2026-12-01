@@ -1,0 +1,96 @@
+/* ==========================================================================
+ * Tier 1 · Reference tokens  (--ref-*)
+ * --------------------------------------------------------------------------
+ * 원시 값. 이름이 "무엇인지"가 아니라 "어떤 값인지"를 말한다.
+ * 컴포넌트에서 직접 쓰지 않고, system 토큰을 거쳐서만 쓴다.
+ * 색은 모두 OKLCH — 명도(L)가 단계마다 고르게 올라가도록 맞췄다.
+ * ========================================================================== */
+
+:root {
+  /* ── Ink · 차가운 뉴트럴 (hue 260) ─────────────────────────────────── */
+  --ref-ink-0: oklch(1 0 0);
+  --ref-ink-25: oklch(0.987 0.002 260);
+  --ref-ink-50: oklch(0.972 0.004 260);
+  --ref-ink-100: oklch(0.945 0.006 260);
+  --ref-ink-150: oklch(0.92 0.008 260);
+  --ref-ink-200: oklch(0.89 0.01 260);
+  --ref-ink-300: oklch(0.82 0.013 260);
+  --ref-ink-400: oklch(0.7 0.017 260);
+  --ref-ink-500: oklch(0.585 0.02 260);
+  --ref-ink-600: oklch(0.48 0.022 260);
+  --ref-ink-700: oklch(0.385 0.022 260);
+  --ref-ink-800: oklch(0.3 0.02 260);
+  --ref-ink-850: oklch(0.255 0.018 260);
+  --ref-ink-900: oklch(0.215 0.016 260);
+  --ref-ink-925: oklch(0.19 0.014 260);
+  --ref-ink-950: oklch(0.165 0.012 260);
+  --ref-ink-1000: oklch(0.135 0.01 260);
+
+  /* ── Cobalt · 브랜드 (hue 265) — 아이콘의 파랑에서 가져옴 ─────────── */
+  --ref-cobalt-50: oklch(0.97 0.018 265);
+  --ref-cobalt-100: oklch(0.935 0.04 265);
+  --ref-cobalt-200: oklch(0.87 0.08 265);
+  --ref-cobalt-300: oklch(0.785 0.125 265);
+  --ref-cobalt-400: oklch(0.69 0.17 265);
+  --ref-cobalt-500: oklch(0.605 0.2 265);
+  --ref-cobalt-600: oklch(0.535 0.215 265);
+  --ref-cobalt-700: oklch(0.465 0.195 265);
+  --ref-cobalt-800: oklch(0.385 0.155 265);
+  --ref-cobalt-900: oklch(0.3 0.11 265);
+
+  /* ── Mint · 성공·완료 (hue 178) — 아이콘의 청록에서 가져옴 ─────────── */
+  --ref-mint-50: oklch(0.975 0.025 178);
+  --ref-mint-100: oklch(0.94 0.055 178);
+  --ref-mint-300: oklch(0.84 0.12 178);
+  --ref-mint-400: oklch(0.77 0.14 178);
+  --ref-mint-500: oklch(0.69 0.135 178);
+  --ref-mint-600: oklch(0.58 0.115 178);
+  --ref-mint-700: oklch(0.48 0.095 178);
+
+  /* ── Coral · 위험·오류 (hue 25) ────────────────────────────────────── */
+  --ref-coral-50: oklch(0.97 0.018 25);
+  --ref-coral-100: oklch(0.935 0.045 25);
+  --ref-coral-400: oklch(0.71 0.165 25);
+  --ref-coral-500: oklch(0.635 0.2 25);
+  --ref-coral-600: oklch(0.565 0.205 25);
+  --ref-coral-700: oklch(0.49 0.18 25);
+
+  /* ── Amber · 주의 (hue 75) ─────────────────────────────────────────── */
+  --ref-amber-50: oklch(0.98 0.03 85);
+  --ref-amber-100: oklch(0.955 0.07 85);
+  --ref-amber-400: oklch(0.83 0.15 80);
+  --ref-amber-600: oklch(0.67 0.15 62);
+  --ref-amber-700: oklch(0.55 0.13 55);
+
+  /* ── Type ──────────────────────────────────────────────────────────── */
+  --ref-font-pretendard: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR",
+    sans-serif;
+  --ref-font-geist-mono: var(--font-geist-mono), ui-monospace, "SF Mono",
+    Menlo, monospace;
+
+  --ref-font-size-10: 0.625rem;
+  --ref-font-size-12: 0.75rem;
+  --ref-font-size-13: 0.8125rem;
+  --ref-font-size-14: 0.875rem;
+  --ref-font-size-15: 0.9375rem;
+  --ref-font-size-17: 1.0625rem;
+  --ref-font-size-22: 1.375rem;
+  --ref-font-size-28: 1.75rem;
+
+  /* ── Radius · 네모(Nemo)라서 둥글기를 절제한다 ─────────────────────── */
+  --ref-radius-4: 4px;
+  --ref-radius-6: 6px;
+  --ref-radius-10: 10px;
+  --ref-radius-12: 12px;
+  --ref-radius-16: 16px;
+  --ref-radius-full: 9999px;
+
+  /* ── Motion ────────────────────────────────────────────────────────── */
+  --ref-duration-120: 120ms;
+  --ref-duration-200: 200ms;
+  --ref-duration-320: 320ms;
+  --ref-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ref-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ref-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}

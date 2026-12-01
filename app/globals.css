@@ -1,145 +1,260 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* Design tokens · reference → system → component (자세한 설명은 docs/design-tokens.md) */
+@import "../styles/tokens/reference.css";
+@import "../styles/tokens/system.css";
+@import "../styles/tokens/component.css";
 
-:root {
-  --background: oklch(0.98 0.012 248);
-  --foreground: oklch(0.2 0.028 257);
-  --card: oklch(0.995 0.005 250);
-  --card-foreground: oklch(0.2 0.028 257);
-  --popover: oklch(1 0.004 250);
-  --popover-foreground: oklch(0.2 0.028 257);
-  --primary: oklch(0.58 0.2 259);
-  --primary-foreground: oklch(0.985 0.01 255);
-  --secondary: oklch(0.95 0.025 245);
-  --secondary-foreground: oklch(0.27 0.05 259);
-  --muted: oklch(0.96 0.012 250);
-  --muted-foreground: oklch(0.5 0.03 257);
-  --accent: oklch(0.93 0.05 232);
-  --accent-foreground: oklch(0.26 0.05 258);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.89 0.02 250);
-  --input: oklch(0.9 0.02 250);
-  --ring: oklch(0.68 0.16 258);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind 기본 팔레트·반경·그림자·글자 크기를 비운다.
+ * 토큰에 없는 값(bg-blue-500, rounded-2xl, text-3xl …)은 클래스 자체가 만들어지지 않는다. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
 }
 
-.dark {
-  --background: oklch(0.18 0.03 260);
-  --foreground: oklch(0.96 0.01 255);
-  --card: oklch(0.24 0.03 258);
-  --card-foreground: oklch(0.96 0.01 255);
-  --popover: oklch(0.24 0.03 258);
-  --popover-foreground: oklch(0.96 0.01 255);
-  --primary: oklch(0.78 0.13 252);
-  --primary-foreground: oklch(0.2 0.04 260);
-  --secondary: oklch(0.31 0.03 255);
-  --secondary-foreground: oklch(0.94 0.01 250);
-  --muted: oklch(0.29 0.025 258);
-  --muted-foreground: oklch(0.77 0.025 252);
-  --accent: oklch(0.36 0.05 241);
-  --accent-foreground: oklch(0.94 0.01 250);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.47 0.04 258 / 45%);
-  --input: oklch(0.48 0.035 258 / 55%);
-  --ring: oklch(0.75 0.12 252);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
-
+/* system 토큰 → Tailwind 유틸리티 이름.
+ * 색은 shadcn/ui 이름, 반경·그림자·글자 크기는 Tailwind 표준 단계 이름을 쓴다.
+ * shadcn 컴포넌트를 들여오면(bg-primary, text-muted-foreground, rounded-md, text-sm …) 그대로 이 토큰으로 풀린다. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--sys-font-sans);
+  --font-mono: var(--sys-font-mono);
+
+  /* ── 색 · shadcn 기본 이름 ── */
+  --color-background: var(--sys-color-background);
+  --color-foreground: var(--sys-color-foreground);
+  --color-card: var(--sys-color-card);
+  --color-card-foreground: var(--sys-color-foreground);
+  --color-popover: var(--sys-color-popover);
+  --color-popover-foreground: var(--sys-color-foreground);
+  --color-primary: var(--sys-color-primary);
+  --color-primary-foreground: var(--sys-color-primary-foreground);
+  --color-secondary: var(--sys-color-muted);
+  --color-secondary-foreground: var(--sys-color-foreground);
+  --color-muted: var(--sys-color-muted);
+  --color-muted-foreground: var(--sys-color-muted-foreground);
+  --color-accent: var(--sys-color-accent);
+  --color-accent-foreground: var(--sys-color-foreground);
+  --color-destructive: var(--sys-color-destructive);
+  --color-destructive-foreground: var(--sys-color-destructive-foreground);
+  --color-border: var(--sys-color-border);
+  --color-input: var(--sys-color-border);
+  --color-ring: var(--sys-color-ring);
+
+  /* ── 색 · 이 프로젝트에서 더한 이름 (shadcn 짓는 법을 따른다) ── */
+  --color-subtle-foreground: var(--sys-color-subtle-foreground);
+  --color-inverse: var(--sys-color-inverse);
+  --color-inverse-foreground: var(--sys-color-inverse-foreground);
+  --color-border-subtle: var(--sys-color-border-subtle);
+  --color-border-strong: var(--sys-color-border-strong);
+  --color-primary-hover: var(--sys-color-primary-hover);
+  --color-primary-soft: var(--sys-color-primary-soft);
+  --color-primary-soft-hover: var(--sys-color-primary-soft-hover);
+  --color-primary-soft-foreground: var(--sys-color-primary-soft-foreground);
+  --color-destructive-hover: var(--sys-color-destructive-hover);
+  --color-destructive-soft: var(--sys-color-destructive-soft);
+  --color-destructive-soft-foreground: var(--sys-color-destructive-soft-foreground);
+  --color-success: var(--sys-color-success);
+  --color-success-soft: var(--sys-color-success-soft);
+  --color-success-soft-foreground: var(--sys-color-success-soft-foreground);
+  --color-warning: var(--sys-color-warning);
+  --color-warning-soft: var(--sys-color-warning-soft);
+  --color-scrim: var(--sys-color-scrim);
+  --color-qr: var(--sys-color-qr);
+  --color-qr-foreground: var(--sys-color-qr-foreground);
+
+  /* ── 반경 · Tailwind 단계 이름 → 역할 ── */
+  --radius-xs: var(--sys-radius-xs);
+  --radius-sm: var(--sys-radius-sm);
+  --radius-md: var(--sys-radius-control);
+  --radius-lg: var(--sys-radius-tile);
+  --radius-xl: var(--sys-radius-panel);
+
+  /* ── 그림자 · shadcn 은 팝오버에 md, 대화상자에 lg 를 쓴다. 둘 다 overlay 로 푼다 ── */
+  --shadow-xs: var(--sys-shadow-xs);
+  --shadow-sm: var(--sys-shadow-raised);
+  --shadow-md: var(--sys-shadow-overlay);
+  --shadow-lg: var(--sys-shadow-overlay);
+  --shadow-brand: var(--sys-shadow-brand);
+
+  /* ── 글자 크기 · Tailwind 단계 이름 → 역할 (행간·자간 포함) ── */
+  --text-2xs: var(--sys-text-micro);
+  --text-2xs--line-height: 1.2;
+  --text-xs: var(--sys-text-caption);
+  --text-xs--line-height: 1.45;
+  --text-sm: var(--sys-text-label);
+  --text-sm--line-height: 1.4;
+  --text-base: var(--sys-text-body);
+  --text-base--line-height: 1.6;
+  --text-lg: var(--sys-text-heading);
+  --text-lg--line-height: 1.4;
+  --text-lg--letter-spacing: -0.012em;
+  --text-xl: var(--sys-text-title);
+  --text-xl--line-height: 1.3;
+  --text-xl--letter-spacing: -0.02em;
+  --text-display: var(--sys-text-display);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.04em;
+
+  --ease-standard: var(--sys-ease-standard);
+  --ease-emphasized: var(--sys-ease-emphasized);
+  --default-transition-duration: var(--sys-motion-base);
+  --default-transition-timing-function: var(--sys-ease-standard);
 }
 
-* {
-  border-color: var(--border);
-  outline-color: var(--ring);
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--sys-color-border);
+  }
+
+  html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--sys-color-border-strong) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--sys-color-background);
+    color: var(--sys-color-foreground);
+    font-family: var(--sys-font-sans);
+    font-size: var(--sys-text-body);
+    letter-spacing: -0.008em;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--sys-color-primary-soft-hover);
+    color: var(--sys-color-foreground);
+  }
+
+  :focus-visible {
+    outline-color: var(--sys-color-ring);
+  }
+
+  /* Radix 스크롤 잠금이 body 에 여백을 넣어 화면이 흔들리는 것 방지 */
+  html > body[data-scroll-locked][data-scroll-locked] {
+    margin-right: 0 !important;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--sys-color-border-strong);
+    border: 3px solid transparent;
+    border-radius: var(--sys-radius-pill);
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--sys-color-subtle-foreground);
+  }
 }
 
-html {
-  overflow-y: scroll;
-  scrollbar-gutter: stable;
-  scrollbar-width: auto;
-  scrollbar-color: oklch(0.68 0.16 258) transparent;
+/* ── Signature utilities · "네모" 모티프 ──────────────────────────────── */
+
+/* 모눈종이 배경 */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--sys-color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sys-color-grid) 1px, transparent 1px);
+  background-size: var(--comp-grid-cell) var(--comp-grid-cell);
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+/* 네 모서리만 그리는 뷰파인더 테두리.
+ * --corner-color / --corner-length 를 바깥에서 덮어써 상태를 표현한다. */
+@utility corner-frame {
+  --corner-stroke: linear-gradient(
+    var(--corner-color, var(--sys-color-border-strong)),
+    var(--corner-color, var(--sys-color-border-strong))
+  );
+  background-image:
+    var(--corner-stroke), var(--corner-stroke), var(--corner-stroke),
+    var(--corner-stroke), var(--corner-stroke), var(--corner-stroke),
+    var(--corner-stroke), var(--corner-stroke);
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left, top right, top right,
+    bottom left, bottom left, bottom right, bottom right;
+  --corner-l: var(--corner-length, var(--comp-corner-length));
+  --corner-w: var(--comp-corner-width);
+  background-size:
+    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l),
+    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l),
+    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l),
+    var(--corner-l) var(--corner-w), var(--corner-w) var(--corner-l);
+  transition-property: background-size, background-color;
+  transition-duration: var(--sys-motion-slow);
+  transition-timing-function: var(--sys-ease-emphasized);
 }
 
-html > body[data-scroll-locked][data-scroll-locked] {
-  margin-right: 0 !important;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: oklch(0.68 0.16 258 / 65%);
-  border: 2px solid transparent;
-  border-radius: 999px;
-  background-clip: content-box;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: oklch(0.58 0.2 259 / 85%);
-}
-
-.thin-blue-scrollbar {
+@utility scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.68 0.16 258 / 75%) transparent;
+  scrollbar-color: var(--sys-color-border-strong) transparent;
+}
+
+/* ── Native form controls ─────────────────────────────────────────────── */
+@layer components {
+  .nd-checkbox {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+    border: 1.5px solid var(--sys-color-border-strong);
+    border-radius: var(--sys-radius-xs);
+    background-color: var(--sys-color-card);
+    cursor: pointer;
+    transition:
+      background-color var(--sys-motion-fast) var(--sys-ease-standard),
+      border-color var(--sys-motion-fast) var(--sys-ease-standard);
+  }
+
+  .nd-checkbox::after {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--sys-color-primary-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transform: scale(0);
+    transition: transform var(--sys-motion-base) var(--sys-ease-emphasized);
+  }
+
+  .nd-checkbox:hover:not(:disabled) {
+    border-color: var(--sys-color-primary);
+  }
+
+  .nd-checkbox:checked {
+    background-color: var(--sys-color-primary);
+    border-color: var(--sys-color-primary);
+  }
+
+  .nd-checkbox:checked::after {
+    transform: scale(1);
+  }
+
+  .nd-checkbox:focus-visible {
+    outline: 2px solid var(--sys-color-ring);
+    outline-offset: 2px;
+  }
+
+  .nd-checkbox:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
 }
