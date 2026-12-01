@@ -5,6 +5,7 @@
   },
   "Home": {
     "heroDescription": "Share files or text quickly without signing in.",
+    "heroCodeCaption": "Sharing gives you a code like this",
     "sendTab": "Send",
     "receiveTab": "Receive",
     "migrationBadge": "Site address changed",

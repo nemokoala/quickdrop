@@ -5,6 +5,7 @@
   },
   "Home": {
     "heroDescription": "로그인 없이 파일이나 텍스트를 빠르게 공유하세요.",
+    "heroCodeCaption": "공유하면 이런 코드가 생겨요",
     "sendTab": "공유하기",
     "receiveTab": "가져오기",
     "migrationBadge": "사이트 주소 변경",
