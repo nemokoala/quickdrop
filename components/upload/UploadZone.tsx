@@ -55,7 +55,7 @@ export default function UploadZone({
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
         className={cn(
-          "group corner-frame flex w-full cursor-pointer items-center outline-none select-none rounded-sm bg-muted",
+          "group corner-frame flex w-full cursor-pointer items-center outline-none select-none bg-muted",
           compact
             ? "gap-3.5 px-4 py-3.5 text-left"
             : "min-h-(--comp-dropzone-min-h) flex-col justify-center gap-4 px-6 py-8 text-center",
