@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, SearchX, ShieldCheck } from "lucide-react";
 import PageShell from "@/components/layout/PageShell";
@@ -10,6 +11,10 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   const locale = useLocale();
   const t = useTranslations("NotFound");
+  // 틀린 코드를 입력해 이 화면에 오면 방금 입력한 번호를 그대로 채워 둬서 한두 자리만 고치면 되게 한다.
+  // 주소를 직접 쳐서 오면 아무 값이나 올 수 있으므로 6자리 숫자일 때만 채운다.
+  const { code } = useParams<{ code?: string }>();
+  const wrongCode = code && /^\d{6}$/.test(code) ? code : "";
 
   return (
     <PageShell className="mx-auto flex max-w-md flex-col gap-4 px-4 pt-4 pb-16 sm:pt-10">
@@ -27,7 +32,8 @@ export default function NotFound() {
         </div>
 
         <div className="flex flex-col gap-5 p-(--comp-panel-padding)">
-          <CodeInput />
+          {/* key: 뒤로·앞으로 가기로 다른 틀린 코드 화면에 가도 칸이 주소의 코드와 맞게 새로 채워지게 한다. */}
+          <CodeInput key={wrongCode} initialCode={wrongCode} />
           <p className="flex items-start gap-2 rounded-(--comp-control-radius) bg-muted px-3.5 py-3 text-xs text-subtle-foreground ring-1 ring-border-subtle ring-inset">
             <ShieldCheck className="mt-px size-3.5 shrink-0 text-success" />
             {t("securityNote")}

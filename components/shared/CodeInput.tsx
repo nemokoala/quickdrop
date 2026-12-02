@@ -17,13 +17,16 @@ interface CodeInputProps {
   className?: string;
   /** true 가 되는 순간 입력칸에 포커스를 준다(처음부터 true 면 그릴 때). */
   autoFocus?: boolean;
+  /** 처음 채워 둘 코드. 없는 코드 화면에서 방금 입력한 번호를 이어서 고칠 수 있게 넘긴다. */
+  initialCode?: string;
 }
 
 export default function CodeInput({
   className,
   autoFocus = false,
+  initialCode = "",
 }: CodeInputProps) {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(initialCode);
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("CodeInput");
