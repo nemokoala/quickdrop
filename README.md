@@ -4,9 +4,13 @@ NemoDrop은 로그인 없이 파일이나 텍스트를 빠르게 공유하는 �
 
 ## 화면 캡처
 
-### 홈 화면/업로드 화면
+### 홈 화면
 
 ![NemoDrop 홈 화면](./docs/images/nemodrop-home.png)
+
+### 파일 업로드 화면
+
+![NemoDrop 파일 업로드 화면](./docs/images/nemodrop-upload.png)
 
 ### 공유 코드/QR 화면
 
@@ -18,15 +22,15 @@ NemoDrop은 로그인 없이 파일이나 텍스트를 빠르게 공유하는 �
 
 ### 텍스트 다운로드 화면
 
-![NemoDrop 다운로드 화면](./docs/images/nemodrop-download.png)
+![NemoDrop 텍스트 다운로드 화면](./docs/images/nemodrop-download.png)
 
 ## 주요 기능
 
-- 파일 업로드: 여러 파일을 합쳐 최대 5GB까지 업로드
+- 파일 업로드: 여러 파일을 합쳐 최대 5GB까지 업로드, 여러 파일은 ZIP 하나로 받기
 - 텍스트 공유: 짧은 메모부터 큰 텍스트까지 임시 공유
-- 코드 기반 수신: 6자리 공유 코드로 다운로드 페이지 접근
+- 코드 기반 수신: 6자리 공유 코드로 다운로드 페이지 접근(홈의 「가져오기」 탭에서 입력)
 - 공유 링크와 QR 코드: 모바일과 데스크톱 간 전달을 쉽게 처리
-- 만료 시간 설정: 업로드 후 지정 시간 뒤 세션과 파일 자동 삭제
+- 만료 시간 설정: 업로드할 때 30분~3시간(30분 단위, 기본 1시간) 중에서 고르고, 만료된 세션과 파일은 매시간 도는 정리 작업이 삭제
 - 업로드 이력: 현재 브라우저에서 최근 공유 항목 확인
 - 다국어 UI: 한국어와 영어 지원
 - 운영 로그: 프로덕션 환경에서 Discord Webhook으로 업로드/다운로드 로그 전송 가능
@@ -89,7 +93,6 @@ MAX_FILE_SIZE="5368709120"
 MAX_FILE_SIZE_LABEL="5GB"
 MAX_TEXT_BYTES="52428800"
 MAX_TEXT_BYTES_LABEL="50 MB"
-SESSION_EXPIRY_HOURS="24"
 NEXT_PUBLIC_GA_ID="G-XXXXXXXXXX"
 DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/..."
 ```
@@ -99,7 +102,6 @@ DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/..."
 - `UPLOAD_DIR`: 업로드 파일 저장 경로
 - `MAX_FILE_SIZE`: 파일 업로드 총량 제한
 - `MAX_TEXT_BYTES`: 텍스트 공유 크기 제한
-- `SESSION_EXPIRY_HOURS`: 기본 세션 만료 시간
 - `NEXT_PUBLIC_GA_ID`: Google Analytics Measurement ID
 - `DISCORD_WEBHOOK_URL`: 프로덕션 로그 전송용 Discord Webhook URL
 
