@@ -5,10 +5,7 @@ import path from "path";
 function createPrismaClient() {
   const rawUrl = process.env.DATABASE_URL || "file:./prisma/dev.db";
   const dbPath = rawUrl.replace(/^file:/, "");
-  const resolvedPath = path.isAbsolute(dbPath)
-    ? dbPath
-    : path.join(process.cwd(), dbPath);
-  const adapter = new PrismaBetterSqlite3({ url: resolvedPath });
+  const adapter = new PrismaBetterSqlite3({ url: path.resolve(dbPath) });
   return new PrismaClient({ adapter });
 }
 

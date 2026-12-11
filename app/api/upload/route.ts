@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import Busboy from "busboy";
 import { createWriteStream } from "fs";
-import { rm } from "fs/promises";
 import { randomUUID } from "crypto";
 import path from "path";
 import { prisma } from "@/lib/prisma";
 import { generateUniqueCode } from "@/lib/code-generator";
-import { createSessionDir, getFilePath } from "@/lib/storage";
-import { MAX_FILE_SIZE, MAX_FILE_SIZE_LABEL, UPLOAD_DIR } from "@/lib/config";
+import { createSessionDir, deleteSessionDir, getFilePath } from "@/lib/storage";
+import { MAX_FILE_SIZE, MAX_FILE_SIZE_LABEL } from "@/lib/config";
 import { parseUploadExpiryMinutes } from "@/lib/upload-expiry";
 import { getRequestLogContext, sendDiscordLog } from "@/lib/discord-webhook";
 import { Readable } from "stream";
@@ -287,7 +286,7 @@ export async function POST(req: NextRequest) {
       err,
     );
     if (code) {
-      await rm(path.join(UPLOAD_DIR, code), { recursive: true, force: true });
+      await deleteSessionDir(code);
     }
 
     if (err instanceof UploadSizeLimitError) {
