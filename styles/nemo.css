@@ -2,7 +2,7 @@
  *
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.
- * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge 규격. 세 서비스가 같은 이름을 쓴다.
  *
  * 다른 토큰을 참조하는 값은 `:root, .dark`에 둔다. 일부 영역에만 `.dark`를 붙여도
  * 그 안에서 다크 값으로 다시 계산된다. 제품 전용 토큰은 앱의 styles/tokens에 둔다. */
@@ -271,6 +271,47 @@
   --comp-card-title-leading: 1.4;
   --comp-card-title-weight: 600;
   --comp-card-title-tracking: normal;
+
+  --comp-dialog-scrim: color-mix(
+    in oklch,
+    var(--ref-ink-1000) 40%,
+    transparent
+  );
+  --comp-dialog-bg: var(--sys-color-popover);
+  --comp-dialog-fg: var(--sys-color-foreground);
+  --comp-dialog-radius: var(--comp-panel-radius);
+  --comp-dialog-padding: 1.5rem;
+  --comp-dialog-duration: 200ms;
+  --comp-dialog-title-font-size: 1.0625rem;
+  --comp-dialog-title-leading: 1.4;
+  --comp-dialog-title-weight: 600;
+  /* 자간은 부모 값을 그대로 따른다(letter-spacing에만 쓴다). */
+  --comp-dialog-title-tracking: inherit;
+
+  --comp-badge-radius: calc(infinity * 1px);
+  --comp-badge-px: 0.625rem;
+  --comp-badge-py: 0.25rem;
+  --comp-badge-font-weight: 600;
+  --comp-badge-primary-bg: var(--sys-color-primary-soft);
+  --comp-badge-primary-bg-hover: var(--comp-badge-primary-bg);
+  --comp-badge-primary-fg: var(--sys-color-primary-soft-foreground);
+  --comp-badge-destructive-bg: var(--sys-color-destructive-soft);
+  --comp-badge-destructive-bg-hover: var(--comp-badge-destructive-bg);
+  --comp-badge-destructive-fg: var(--ref-coral-700);
+}
+.dark {
+  --comp-dialog-scrim: color-mix(
+    in oklch,
+    var(--ref-ink-1000) 72%,
+    transparent
+  );
+  --comp-badge-destructive-fg: var(--ref-coral-400);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  .dark {
+    --comp-dialog-duration: 0ms;
+  }
 }
 @media (min-width: 40rem) {
   :root,
