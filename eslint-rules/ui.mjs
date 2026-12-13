@@ -22,8 +22,9 @@ export const uiChecks = [
   },
   {
     files: designTokenFiles,
-    // 기본 요소 자체를 구현하는 파일에서는 토큰 검사만 유지한다.
-    ignores: [...designTokenIgnores, "components/ui/{input,textarea}.tsx"],
+    // components/ui는 기본 요소를 구현하는 곳이고 대부분 nemo-ui가 관리해 여기서 고칠 수 없다.
+    // 토큰 검사만 유지한다.
+    ignores: [...designTokenIgnores, "components/ui/**"],
     rules: {
       "no-restricted-syntax": [
         "error",
