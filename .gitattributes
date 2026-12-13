@@ -1,0 +1,2 @@
+# 훅은 sh가 실행한다. CRLF가 붙으면 명령 끝의 CR 문자 때문에 실패한다.
+.husky/** text eol=lf
