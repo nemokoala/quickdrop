@@ -234,7 +234,7 @@ flowchart LR
 
 | 단계 | 언제 | 하는 일 | 위치 |
 | --- | --- | --- | --- |
-| 1. Claude Code 훅 | 파일을 고친 직후 | 방금 고친 파일만 토큰 규칙으로 검사해 위반을 Claude 에게 돌려준다. 0.5초 안팎 | `.claude/settings.json` 의 `PostToolUse` → [`.claude/hooks/check-design-tokens.mjs`](../.claude/hooks/check-design-tokens.mjs) |
+| 1. 코딩 도구 훅 | 파일을 고친 직후 | 방금 고친 파일만 토큰 규칙과 공통 컴포넌트 규칙으로 검사해 위반을 모델에게 돌려준다. 3초 안팎 | Claude Code `.claude/settings.json`, Codex `.codex/hooks.json`, Antigravity CLI `.agents/hooks.json` 의 `PostToolUse` → [`check-ui.mjs`](../.agent-kit/common/presets/frontend/hooks/check-ui.mjs)(agent-kit 공통본) |
 | 2. `npm run lint` | 개발 중 | 전체 ESLint 에 같은 규칙이 들어 있다 | [`eslint.config.mjs`](../eslint.config.mjs) |
 | 3. CI | `main` 푸시 → 배포 | 빌드 전에 lint 가 실패하면 배포를 멈춘다 | `.github/workflows/deploy.yml` 의 `Lint` |
 
