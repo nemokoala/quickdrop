@@ -15,7 +15,10 @@
     "test:watch": "vitest",
     "ui:update": "node scripts/nemo-ui.mjs --theme nemodrop",
     "ui:check": "node scripts/nemo-ui.mjs --theme nemodrop --check",
-    "prelint": "npm run ui:check"
+    "prelint": "npm run ui:check",
+    "kit:update": "node .agent-kit/common/kit.mjs update",
+    "kit:sync": "node .agent-kit/common/kit.mjs sync",
+    "kit:check": "node .agent-kit/common/kit.mjs check"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.5.0",

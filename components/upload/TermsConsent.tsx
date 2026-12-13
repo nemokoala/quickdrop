@@ -58,6 +58,7 @@ export default function TermsConsent({
   return (
     <>
       <label className="flex cursor-pointer items-start gap-3 rounded-(--comp-control-radius) bg-muted px-3.5 py-3 text-sm ring-1 ring-border-subtle ring-inset transition-colors hover:ring-border has-checked:bg-primary-soft has-checked:ring-transparent">
+        {/* eslint-disable-next-line no-restricted-syntax -- nd-checkbox 전용 체크박스. 공통 Input은 글자 입력칸이다. */}
         <input
           type="checkbox"
           checked={checked}
@@ -72,6 +73,7 @@ export default function TermsConsent({
         >
           {t.rich("agreement", {
             terms: (chunks) => (
+              // eslint-disable-next-line no-restricted-syntax -- 문장 안의 링크형 버튼이다.
               <button
                 type="button"
                 className="cursor-pointer font-semibold text-primary-soft-foreground underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
@@ -81,6 +83,7 @@ export default function TermsConsent({
               </button>
             ),
             privacy: (chunks) => (
+              // eslint-disable-next-line no-restricted-syntax -- 문장 안의 링크형 버튼이다.
               <button
                 type="button"
                 className="cursor-pointer font-semibold text-primary-soft-foreground underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"

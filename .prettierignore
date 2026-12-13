@@ -3,3 +3,7 @@ package-lock.json
 public
 # 손으로 쓰는 문서. 표 칸 맞춤이 한글 너비와 맞지 않아 diff 만 커진다.
 *.md
+# agent-kit이 해시로 관리하는 공통본과 생성물. 포맷하면 kit:check가 깨진다.
+.agent-kit/common
+.agents
+.claude/skills

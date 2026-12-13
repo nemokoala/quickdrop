@@ -98,6 +98,7 @@ export default function FileList({
                   className="flex items-center gap-3 rounded-(--comp-control-radius) border border-border-subtle bg-card p-2 pr-2.5"
                 >
                   {previewUrl ? (
+                    // eslint-disable-next-line no-restricted-syntax -- 미리보기 썸네일 전체가 눌리는 영역이다.
                     <button
                       type="button"
                       className="size-(--comp-icon-tile) shrink-0 cursor-zoom-in overflow-hidden rounded-sm ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring"
