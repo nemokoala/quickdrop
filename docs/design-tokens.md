@@ -12,7 +12,7 @@ Tailwind 에 드러나는 이름은 **shadcn/ui 와 같다**(`bg-primary`, `text
 
 - `npm run ui:update`로 GitHub main의 한 커밋에서 이 서비스에 필요한 파일만 받는다. 로컬 원본을 시험할 때는 `npm run ui:update -- --from <nemo-ui 경로>`를 실행한다.
 - `npm run ui:check`로 네트워크 없이 `nemo-ui.lock.json`과의 일치를 확인한다. 로컬 수정이 있으면 업데이트가 중단된다. 변경 내용을 검토하고 공통 수정은 원본으로 옮긴다.
-- `styles/nemo.css`와 `components/ui/appearance.ts`는 해당 서비스의 공통 테마다. 앱의 Tailwind 매핑과 `lib/utils.ts`의 클래스 병합, `lib/ui-slot.ts`의 Radix 연결은 서비스에서 관리한다.
+- `styles/nemo.css`와 `components/ui/appearance.ts`는 해당 서비스의 공통 테마다. 앱의 Tailwind 매핑과 `lib/utils.ts`의 클래스 병합은 서비스에서 관리한다. Radix는 공통 컴포넌트가 `radix-ui` 패키지에서 직접 가져온다.
 - 업데이트 후 변경 내역, 타입, 린트, 주요 화면의 라이트·다크와 키보드 조작을 확인한다. 관리 파일과 잠금 파일을 함께 반영한다.
 
 Button, Input, Textarea, Card를 동기화한다. 코드 입력, 파일 전송과 탭 애니메이션은 이 저장소에서 관리한다. 공통 토큰 `styles/nemo.css`는 `app/globals.css`가 Tailwind·플러그인 다음, 앱 전용 토큰(`styles/tokens/*`)보다 앞에서 한 번만 불러온다.
