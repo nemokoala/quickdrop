@@ -47,7 +47,8 @@ Tailwind 기본 팔레트를 비워서 토큰 밖의 클래스는 만들어지�
 이 규칙은 Claude Code 수정 직후, 커밋 직전, `npm run lint`, 배포 CI 네 곳에서 돕니다.
 
 - 토큰 파일: [`styles/tokens/`](./styles/tokens)
-- 강제 규칙: [`eslint-rules/design-tokens.mjs`](./eslint-rules/design-tokens.mjs)
+- 강제 규칙: [`eslint-rules/design-tokens.mjs`](./eslint-rules/design-tokens.mjs), 기본 요소 대신 공통 컴포넌트를 쓰게 하는 [`eslint-rules/ui.mjs`](./eslint-rules/ui.mjs)
+- 코딩 에이전트 규칙: [`AGENTS.md`](./AGENTS.md) — [agent-kit](https://github.com/nemokoala/agent-kit) 프론트엔드 프리셋과 [`.agent-kit/rules/`](./.agent-kit/rules)의 프로젝트 규칙을 합친 것. `npm run kit:update`로 공통본을 받고 `npm run kit:check`로 확인한다
 - 설계와 규칙: [`docs/design-tokens.md`](./docs/design-tokens.md)
 
 ## 기술 스택

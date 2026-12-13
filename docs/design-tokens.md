@@ -8,14 +8,14 @@ Tailwind 에 드러나는 이름은 **shadcn/ui 와 같다**(`bg-primary`, `text
 
 ## 공통 UI 업데이트
 
-[Nemo UI Storybook](https://nemokoala.github.io/nemo-ui/)에서 해당 서비스와 라이트·다크 모드를 선택한다. 원본은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `src/components/ui`와 `src/themes`에 있다. 공통 컴포넌트의 동작과 테마별 스타일은 원본에서 고치고 스토리도 함께 갱신한다.
+[Nemo UI Storybook](https://storybook.nemokoala.com)에서 해당 서비스와 라이트·다크 모드를 선택한다. 원본은 [nemo-ui](https://github.com/nemokoala/nemo-ui)의 `src/components/ui`와 `src/themes`에 있다. 공통 컴포넌트의 동작과 테마별 스타일은 원본에서 고치고 스토리도 함께 갱신한다.
 
 - `npm run ui:update`로 GitHub main의 한 커밋에서 이 서비스에 필요한 파일만 받는다. 로컬 원본을 시험할 때는 `npm run ui:update -- --from <nemo-ui 경로>`를 실행한다.
 - `npm run ui:check`로 네트워크 없이 `nemo-ui.lock.json`과의 일치를 확인한다. 로컬 수정이 있으면 업데이트가 중단된다. 변경 내용을 검토하고 공통 수정은 원본으로 옮긴다.
 - `styles/nemo.css`와 `components/ui/appearance.ts`는 해당 서비스의 공통 테마다. 앱의 Tailwind 매핑과 `lib/utils.ts`의 클래스 병합은 서비스에서 관리한다. Radix는 공통 컴포넌트가 `radix-ui` 패키지에서 직접 가져온다.
 - 업데이트 후 변경 내역, 타입, 린트, 주요 화면의 라이트·다크와 키보드 조작을 확인한다. 관리 파일과 잠금 파일을 함께 반영한다.
 
-Button, Input, Textarea, Card를 동기화한다. 코드 입력, 파일 전송과 탭 애니메이션은 이 저장소에서 관리한다. 공통 토큰 `styles/nemo.css`는 `app/globals.css`가 Tailwind·플러그인 다음, 앱 전용 토큰(`styles/tokens/*`)보다 앞에서 한 번만 불러온다.
+Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)를 동기화한다(목록은 `nemo-ui.lock.json`). 코드 입력과 파일 전송은 이 저장소에서 관리한다. 공통 토큰 `styles/nemo.css`는 `app/globals.css`가 Tailwind·플러그인 다음, 앱 전용 토큰(`styles/tokens/*`)보다 앞에서 한 번만 불러온다.
 
 - **공통과 앱 전용의 경계.** `styles/nemo.css`는 세 서비스가 같은 이름으로 쓰는 계층을 담는다: Button·Input·Textarea·Card가 읽는 `--ref-*` 원시 값, `--sys-color-*`·`--sys-radius-*`·`--sys-shadow-*`·`--sys-text-{body,label,caption}`(와 `-leading`)·`--sys-motion-fast`, 그리고 `--comp-control-*`·`--comp-focus-*`·`--comp-button-*`·`--comp-field-*`·`--comp-textarea-*`·`--comp-panel-*`·`--comp-card-*`. 값은 NemoDrop 고유값(코발트, 버튼 13px·600, 입력 48px, 카드 16px)이다.
 - `styles/tokens/*`에는 NemoDrop에만 있는 것을 둔다: 글꼴(`--ref-font-plex-*`, `--sys-font-*`), `--sys-text-{display,title,heading,micro}`, `--sys-motion-{base,slow}`·`--sys-ease-*`, `inverse`·`backdrop`·`*-soft`·`scrim`·`qr` 색, 코드 칸·모서리·드롭존·아이콘 타일·브랜드 띠·헤더·QR 치수. 공통 쪽에 같은 이름이 생기면 로컬 정의를 지운다(같은 값을 두 곳에서 관리하지 않는다).

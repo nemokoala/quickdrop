@@ -29,6 +29,7 @@ export default function LanguageToggle() {
         const isActive = item === locale;
 
         return (
+          // eslint-disable-next-line no-restricted-syntax -- 두 칸짜리 언어 토글의 칸. Button 변형과 모양이 다르다.
           <button
             key={item}
             type="button"

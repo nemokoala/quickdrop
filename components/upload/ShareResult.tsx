@@ -93,6 +93,7 @@ export default function ShareResult({ result, onReset }: ShareResultProps) {
 
         <div className="flex min-w-0 flex-col gap-2">
           <p className="text-sm font-semibold">{t("qrInstruction")}</p>
+          {/* eslint-disable-next-line no-restricted-syntax -- 주소 상자 전체가 복사 동작이다. 여러 줄 왼쪽 정렬이라 Button 모양과 다르다. */}
           <button
             type="button"
             onClick={handleCopyUrl}

@@ -45,6 +45,7 @@ export default function UploadZone({
 
   return (
     <>
+      {/* eslint-disable-next-line no-restricted-syntax -- 드롭존 전체가 파일 선택 버튼이다. */}
       <button
         type="button"
         data-dragging={isDragging}
@@ -92,6 +93,7 @@ export default function UploadZone({
           </span>
         </span>
       </button>
+      {/* eslint-disable-next-line no-restricted-syntax -- 드롭존 뒤에 숨긴 파일 선택 input이다. */}
       <input
         ref={inputRef}
         type="file"

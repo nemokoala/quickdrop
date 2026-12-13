@@ -43,6 +43,7 @@ export default function ExpirySelect({
       >
         {UPLOAD_EXPIRY_OPTIONS.map((minutes) => (
           <label key={minutes} className="relative">
+            {/* eslint-disable-next-line no-restricted-syntax -- 칩 모양 선택지 뒤에 숨긴 라디오. 공통 Input은 글자 입력칸이다. */}
             <input
               type="radio"
               name={name}
