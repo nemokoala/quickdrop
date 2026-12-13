@@ -10,7 +10,12 @@
     "postinstall": "prisma generate",
     "prepare": "husky",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ui:update": "node scripts/nemo-ui.mjs --theme nemodrop",
+    "ui:check": "node scripts/nemo-ui.mjs --theme nemodrop --check",
+    "prelint": "npm run ui:check"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.5.0",
@@ -55,7 +60,8 @@
     "prettier": "^3.10.1",
     "prisma": "^7.5.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.12"
   },
   "lint-staged": {
     "*.{js,mjs,cjs,ts,tsx}": [

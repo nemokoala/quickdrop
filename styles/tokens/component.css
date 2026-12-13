@@ -6,16 +6,6 @@
  * ========================================================================== */
 
 :root {
-  /* Control · 버튼·입력 높이 (터치 영역 40px 이상) */
-  --comp-control-h-sm: 2rem;
-  --comp-control-h-md: 2.5rem;
-  --comp-control-h-lg: 3rem;
-  --comp-control-radius: var(--sys-radius-control);
-
-  /* Panel · 메인 카드 */
-  --comp-panel-radius: var(--sys-radius-panel);
-  --comp-panel-padding: 1.25rem;
-
   /* Code cell · 6자리 코드 한 칸 = 네모 하나 (화면 폭에 따라 유동) */
   --comp-code-cell-size: clamp(2rem, 9.5vw, 3.25rem);
   --comp-code-cell-size-sm: 2rem;
@@ -41,7 +31,7 @@
 
   /* Brand band · 화면 위쪽 띠(NemoBackdrop). 아래 변을 끊지 않고 배경으로 녹인다. */
   --comp-band-overhang: 6rem; /* 띠가 소개 아래로 더 내려오는 길이 */
-  --comp-band-fade: 12rem; /* 아래 변에서 위로 이만큼에 걸쳐 투명해진다 */
+  --comp-band-fade: 12rem;
 
   /* Layout */
   --comp-header-h: 4rem;
@@ -50,7 +40,6 @@
 
 @media (min-width: 40rem) {
   :root {
-    --comp-panel-padding: 1.5rem;
     --comp-dropzone-min-h: 13.5rem;
   }
 }

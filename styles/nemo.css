@@ -1,0 +1,280 @@
+/* NemoDrop 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.
+ *
+ * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
+ * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.
+ *
+ * 다른 토큰을 참조하는 값은 `:root, .dark`에 둔다. 일부 영역에만 `.dark`를 붙여도
+ * 그 안에서 다크 값으로 다시 계산된다. 제품 전용 토큰은 앱의 styles/tokens에 둔다. */
+
+/* ─── 1. 원시 ─────────────────────────────────────────────────────────── */
+:root {
+  --ref-ink-0: oklch(1 0 0);
+  --ref-ink-50: oklch(0.972 0.004 260);
+  --ref-ink-100: oklch(0.945 0.006 260);
+  --ref-ink-150: oklch(0.92 0.008 260);
+  --ref-ink-200: oklch(0.89 0.01 260);
+  --ref-ink-300: oklch(0.82 0.013 260);
+  --ref-ink-400: oklch(0.7 0.017 260);
+  --ref-ink-500: oklch(0.585 0.02 260);
+  --ref-ink-600: oklch(0.48 0.022 260);
+  --ref-ink-700: oklch(0.385 0.022 260);
+  --ref-ink-800: oklch(0.3 0.02 260);
+  --ref-ink-850: oklch(0.255 0.018 260);
+  --ref-ink-900: oklch(0.215 0.016 260);
+  --ref-ink-925: oklch(0.19 0.014 260);
+  --ref-ink-950: oklch(0.165 0.012 260);
+  --ref-ink-1000: oklch(0.135 0.01 260);
+  --ref-cobalt-50: oklch(0.97 0.018 265);
+  --ref-cobalt-100: oklch(0.935 0.04 265);
+  --ref-cobalt-300: oklch(0.785 0.125 265);
+  --ref-cobalt-400: oklch(0.69 0.17 265);
+  --ref-cobalt-500: oklch(0.605 0.2 265);
+  --ref-cobalt-600: oklch(0.535 0.215 265);
+  --ref-cobalt-700: oklch(0.465 0.195 265);
+  --ref-cobalt-900: oklch(0.3 0.11 265);
+  --ref-mint-400: oklch(0.77 0.14 178);
+  --ref-mint-600: oklch(0.58 0.115 178);
+  --ref-coral-50: oklch(0.97 0.018 25);
+  --ref-coral-400: oklch(0.71 0.165 25);
+  --ref-coral-500: oklch(0.635 0.2 25);
+  --ref-coral-600: oklch(0.565 0.205 25);
+  --ref-coral-700: oklch(0.49 0.18 25);
+  --ref-amber-400: oklch(0.83 0.15 80);
+  --ref-amber-600: oklch(0.67 0.15 62);
+  --ref-font-size-12: 0.75rem;
+  --ref-font-size-13: 0.8125rem;
+  --ref-font-size-15: 0.9375rem;
+  --ref-radius-4: 4px;
+  --ref-radius-6: 6px;
+  --ref-radius-10: 10px;
+  --ref-radius-12: 12px;
+  --ref-radius-16: 16px;
+  --ref-duration-120: 120ms;
+}
+
+/* ─── 2. 의미 · 라이트 ────────────────────────────────────────────────── */
+:root {
+  --sys-color-background: var(--ref-ink-50);
+  --sys-color-card: var(--ref-ink-0);
+  --sys-color-muted: var(--ref-ink-50);
+  --sys-color-accent: var(--ref-ink-100);
+  --sys-color-popover: var(--ref-ink-0);
+  --sys-color-foreground: var(--ref-ink-950);
+  --sys-color-muted-foreground: var(--ref-ink-600);
+  --sys-color-subtle-foreground: var(--ref-ink-500);
+  --sys-color-border-subtle: var(--ref-ink-150);
+  --sys-color-border: var(--ref-ink-200);
+  --sys-color-border-strong: var(--ref-ink-300);
+  --sys-color-primary: var(--ref-cobalt-600);
+  --sys-color-primary-hover: var(--ref-cobalt-700);
+  --sys-color-primary-soft: var(--ref-cobalt-50);
+  --sys-color-primary-soft-hover: var(--ref-cobalt-100);
+  --sys-color-primary-soft-foreground: var(--ref-cobalt-700);
+  --sys-color-primary-foreground: var(--ref-ink-0);
+  --sys-color-success: var(--ref-mint-600);
+  --sys-color-destructive: var(--ref-coral-600);
+  --sys-color-destructive-soft: var(--ref-coral-50);
+  --sys-color-destructive-foreground: var(--ref-ink-0);
+  --sys-color-destructive-hover: var(--ref-coral-700);
+  --sys-color-warning: var(--ref-amber-600);
+  --sys-color-ring: var(--ref-cobalt-500);
+  /* 사진·앨범 아트 위의 글자. 사진은 테마와 상관없으므로 라이트·다크 모두 흰색이다. */
+  --sys-color-on-media: var(--ref-ink-0);
+  --sys-shadow-xs: 0 1px 2px 0
+    color-mix(in oklch, var(--ref-ink-900) 7%, transparent);
+  --sys-shadow-raised:
+    0 1px 2px color-mix(in oklch, var(--ref-ink-900) 5%, transparent),
+    0 4px 12px -2px color-mix(in oklch, var(--ref-ink-900) 6%, transparent);
+  --sys-shadow-overlay:
+    0 4px 12px color-mix(in oklch, var(--ref-ink-1000) 8%, transparent),
+    0 32px 64px -16px color-mix(in oklch, var(--ref-ink-1000) 28%, transparent);
+  --sys-shadow-brand:
+    0 1px 2px color-mix(in oklch, var(--ref-cobalt-900) 22%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 18%, transparent);
+  --sys-radius-xs: var(--ref-radius-4);
+  --sys-radius-sm: var(--ref-radius-6);
+  --sys-radius-control: var(--ref-radius-10);
+  --sys-radius-tile: var(--ref-radius-12);
+  --sys-radius-panel: var(--ref-radius-16);
+  --sys-text-body: var(--ref-font-size-15);
+  --sys-text-body-leading: 1.6;
+  --sys-text-label: var(--ref-font-size-13);
+  --sys-text-label-leading: 1.4;
+  --sys-text-caption: var(--ref-font-size-12);
+  --sys-text-caption-leading: 1.45;
+  --sys-motion-fast: var(--ref-duration-120);
+}
+
+/* ─── 2. 의미 · 다크 ──────────────────────────────────────────────────── */
+.dark {
+  --sys-color-background: var(--ref-ink-1000);
+  --sys-color-card: var(--ref-ink-925);
+  --sys-color-muted: var(--ref-ink-950);
+  --sys-color-accent: var(--ref-ink-850);
+  --sys-color-popover: var(--ref-ink-900);
+  --sys-color-foreground: var(--ref-ink-50);
+  --sys-color-muted-foreground: var(--ref-ink-400);
+  --sys-color-subtle-foreground: var(--ref-ink-500);
+  --sys-color-border-subtle: var(--ref-ink-850);
+  --sys-color-border: var(--ref-ink-800);
+  --sys-color-border-strong: var(--ref-ink-700);
+  --sys-color-primary: var(--ref-cobalt-500);
+  --sys-color-primary-hover: var(--ref-cobalt-400);
+  --sys-color-primary-soft: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 16%,
+    transparent
+  );
+  --sys-color-primary-soft-hover: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 24%,
+    transparent
+  );
+  --sys-color-primary-soft-foreground: var(--ref-cobalt-300);
+  --sys-color-primary-foreground: var(--ref-ink-0);
+  --sys-color-success: var(--ref-mint-400);
+  --sys-color-destructive: var(--ref-coral-400);
+  --sys-color-destructive-soft: color-mix(
+    in oklch,
+    var(--ref-coral-500) 14%,
+    transparent
+  );
+  --sys-color-destructive-hover: var(--ref-coral-400);
+  --sys-color-warning: var(--ref-amber-400);
+  --sys-color-ring: var(--ref-cobalt-400);
+  --sys-shadow-xs: 0 1px 2px 0 color-mix(in oklch, black 30%, transparent);
+  --sys-shadow-raised:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 4%, transparent),
+    0 1px 2px color-mix(in oklch, black 40%, transparent);
+  --sys-shadow-overlay:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 5%, transparent),
+    0 32px 64px -16px color-mix(in oklch, black 70%, transparent);
+  --sys-shadow-brand:
+    0 1px 2px color-mix(in oklch, black 40%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 16%, transparent);
+}
+
+/* NemoDrop은 보조 면과 입력 테두리를 따로 두지 않는다. 같은 역할을 가리킨다. */
+:root,
+.dark {
+  --sys-color-card-foreground: var(--sys-color-foreground);
+  --sys-color-popover-foreground: var(--sys-color-foreground);
+  --sys-color-secondary: var(--sys-color-muted);
+  --sys-color-secondary-foreground: var(--sys-color-foreground);
+  --sys-color-accent-foreground: var(--sys-color-foreground);
+  --sys-color-input: var(--sys-color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sys-motion-fast: 0ms;
+  }
+}
+
+/* ─── 3. 컴포넌트 ─────────────────────────────────────────────────────── */
+:root,
+.dark {
+  --comp-control-h-xs: 1.75rem;
+  --comp-control-h-sm: 2rem;
+  --comp-control-h-md: 2.5rem;
+  --comp-control-h-lg: 3rem;
+  --comp-control-radius: var(--sys-radius-control);
+  --comp-control-radius-xs: var(--sys-radius-sm);
+
+  --comp-focus-ring-width: 2px;
+  --comp-focus-ring-color: var(--sys-color-ring);
+  --comp-focus-ring-offset: 2px;
+  --comp-focus-ring-offset-color: var(--sys-color-card);
+
+  --comp-button-font-weight: 600;
+  --comp-button-font-size-xs: var(--sys-text-caption);
+  --comp-button-font-size-sm: var(--sys-text-label);
+  --comp-button-font-size-md: var(--sys-text-label);
+  --comp-button-font-size-lg: var(--sys-text-body);
+  --comp-button-leading-xs: var(--sys-text-caption-leading);
+  --comp-button-leading-sm: var(--sys-text-label-leading);
+  --comp-button-leading-md: var(--sys-text-label-leading);
+  --comp-button-leading-lg: var(--sys-text-body-leading);
+  --comp-button-px-xs: 0.5rem;
+  --comp-button-px-sm: 0.75rem;
+  --comp-button-px-md: 1rem;
+  --comp-button-px-lg: 1.25rem;
+  --comp-button-py: 0px;
+  --comp-button-icon-px-xs: var(--comp-button-px-xs);
+  --comp-button-icon-px-sm: var(--comp-button-px-sm);
+  --comp-button-icon-px-md: var(--comp-button-px-md);
+  --comp-button-icon-px-lg: var(--comp-button-px-lg);
+  --comp-button-square-xs: var(--comp-control-h-xs);
+  --comp-button-square-sm: var(--comp-control-h-sm);
+  --comp-button-square-md: var(--comp-control-h-md);
+  --comp-button-square-lg: var(--comp-control-h-lg);
+  --comp-button-icon-size: 1rem;
+  --comp-button-icon-size-xs: 0.875rem;
+
+  --comp-button-primary-bg: var(--sys-color-primary);
+  --comp-button-primary-bg-hover: var(--sys-color-primary-hover);
+  --comp-button-primary-fg: var(--sys-color-primary-foreground);
+  --comp-button-primary-shadow: var(--sys-shadow-brand);
+  --comp-button-outline-bg: var(--sys-color-card);
+  --comp-button-outline-bg-hover: var(--sys-color-accent);
+  --comp-button-outline-fg: var(--sys-color-foreground);
+  --comp-button-outline-fg-hover: var(--sys-color-foreground);
+  --comp-button-outline-border: var(--sys-color-border);
+  --comp-button-outline-border-hover: var(--sys-color-border-strong);
+  --comp-button-outline-shadow: var(--sys-shadow-xs);
+  --comp-button-ghost-fg: var(--sys-color-muted-foreground);
+  --comp-button-ghost-bg-hover: var(--sys-color-accent);
+  --comp-button-ghost-fg-hover: var(--sys-color-foreground);
+  --comp-button-overlay-fg: color-mix(
+    in oklab,
+    var(--sys-color-on-media) 90%,
+    transparent
+  );
+  --comp-button-overlay-fg-hover: var(--sys-color-on-media);
+  --comp-button-overlay-bg-hover: color-mix(
+    in oklab,
+    var(--sys-color-on-media) 10%,
+    transparent
+  );
+
+  --comp-field-h: var(--comp-control-h-lg);
+  --comp-field-px: 0.875rem;
+  --comp-field-radius: var(--comp-control-radius);
+  --comp-field-font-size: var(--sys-text-body);
+  --comp-field-leading: var(--sys-text-body-leading);
+  --comp-field-bg: var(--sys-color-muted);
+  --comp-field-bg-focus: var(--sys-color-card);
+  --comp-field-border: var(--sys-color-border);
+  --comp-field-border-hover: var(--sys-color-border-strong);
+  --comp-field-border-focus: var(--sys-color-primary);
+  --comp-field-placeholder: var(--sys-color-subtle-foreground);
+  --comp-field-shadow: 0 0 #0000;
+  --comp-field-focus-ring-width: 4px;
+  --comp-field-focus-ring-color: var(--sys-color-primary-soft);
+  --comp-field-invalid-ring-color: var(--sys-color-destructive-soft);
+
+  --comp-textarea-py: 0.75rem;
+  --comp-textarea-min-h: auto;
+  --comp-textarea-radius: var(--comp-field-radius);
+  --comp-textarea-leading: 1.625;
+
+  --comp-panel-radius: var(--sys-radius-panel);
+  --comp-panel-padding: 1.25rem;
+  --comp-card-gap: 1.25rem;
+  --comp-card-bg: var(--sys-color-card);
+  --comp-card-fg: var(--sys-color-card-foreground);
+  --comp-card-border: var(--sys-color-border);
+  --comp-card-shadow: var(--sys-shadow-raised);
+  --comp-card-header-gap: 0.375rem;
+  --comp-card-title-font-size: 1.0625rem;
+  --comp-card-title-leading: 1.4;
+  --comp-card-title-weight: 600;
+  --comp-card-title-tracking: normal;
+}
+@media (min-width: 40rem) {
+  :root,
+  .dark {
+    --comp-panel-padding: 1.5rem;
+  }
+}

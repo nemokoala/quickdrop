@@ -1,7 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Design tokens · reference → system → component (자세한 설명은 docs/design-tokens.md) */
+/* 공통 테마(nemo-ui, npm run ui:update 로 관리) · 앱 전용 토큰보다 먼저 한 번만 불러온다 */
+@import "../styles/nemo.css";
+
+/* 앱 전용 design tokens · reference → system → component (자세한 설명은 docs/design-tokens.md) */
 @import "../styles/tokens/reference.css";
 @import "../styles/tokens/system.css";
 @import "../styles/tokens/component.css";
@@ -28,21 +31,21 @@
   --color-background: var(--sys-color-background);
   --color-foreground: var(--sys-color-foreground);
   --color-card: var(--sys-color-card);
-  --color-card-foreground: var(--sys-color-foreground);
+  --color-card-foreground: var(--sys-color-card-foreground);
   --color-popover: var(--sys-color-popover);
-  --color-popover-foreground: var(--sys-color-foreground);
+  --color-popover-foreground: var(--sys-color-popover-foreground);
   --color-primary: var(--sys-color-primary);
   --color-primary-foreground: var(--sys-color-primary-foreground);
-  --color-secondary: var(--sys-color-muted);
-  --color-secondary-foreground: var(--sys-color-foreground);
+  --color-secondary: var(--sys-color-secondary);
+  --color-secondary-foreground: var(--sys-color-secondary-foreground);
   --color-muted: var(--sys-color-muted);
   --color-muted-foreground: var(--sys-color-muted-foreground);
   --color-accent: var(--sys-color-accent);
-  --color-accent-foreground: var(--sys-color-foreground);
+  --color-accent-foreground: var(--sys-color-accent-foreground);
   --color-destructive: var(--sys-color-destructive);
   --color-destructive-foreground: var(--sys-color-destructive-foreground);
   --color-border: var(--sys-color-border);
-  --color-input: var(--sys-color-border);
+  --color-input: var(--sys-color-input);
   --color-ring: var(--sys-color-ring);
 
   /* ── 색 · 이 프로젝트에서 더한 이름 (shadcn 짓는 법을 따른다) ── */
@@ -88,11 +91,11 @@
   --text-2xs: var(--sys-text-micro);
   --text-2xs--line-height: 1.2;
   --text-xs: var(--sys-text-caption);
-  --text-xs--line-height: 1.45;
+  --text-xs--line-height: var(--sys-text-caption-leading);
   --text-sm: var(--sys-text-label);
-  --text-sm--line-height: 1.4;
+  --text-sm--line-height: var(--sys-text-label-leading);
   --text-base: var(--sys-text-body);
-  --text-base--line-height: 1.6;
+  --text-base--line-height: var(--sys-text-body-leading);
   --text-lg: var(--sys-text-heading);
   --text-lg--line-height: 1.4;
   --text-xl: var(--sys-text-title);
