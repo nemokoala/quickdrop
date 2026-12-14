@@ -98,7 +98,7 @@ export default function DownloadPageClient({
                 variant="code"
                 readOnly
                 value={text.content}
-                className="min-h-72"
+                size="3xl"
               />
             </>
           ) : (

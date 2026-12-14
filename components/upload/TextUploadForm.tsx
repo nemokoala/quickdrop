@@ -105,7 +105,7 @@ export default function TextUploadForm({
           placeholder={t("contentPlaceholder")}
           disabled={isUploading}
           aria-invalid={isTooLarge || undefined}
-          className="min-h-56"
+          size="2xl"
         />
       </div>
 
