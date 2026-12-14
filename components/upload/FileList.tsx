@@ -183,7 +183,9 @@ export default function FileList({
       >
         <DialogContent
           showCloseButton={false}
-          className="place-items-center border-none bg-transparent p-0 shadow-none sm:max-w-[90vw]"
+          variant="media"
+          aria-describedby={undefined}
+          className="place-items-center sm:max-w-[90vw]"
         >
           <DialogTitle className="sr-only">{t("previewTitle")}</DialogTitle>
           {overlayUrl && (
@@ -194,8 +196,16 @@ export default function FileList({
                 alt={t("previewAlt")}
                 className="block max-h-[85vh] max-w-[90vw] rounded-lg object-contain shadow-lg"
               />
-              <DialogClose className="absolute top-2 right-2 flex size-8 cursor-pointer items-center justify-center rounded-full bg-inverse/70 text-inverse-foreground backdrop-blur-sm transition-colors hover:bg-inverse">
-                <X className="size-4" />
+              <DialogClose asChild>
+                <Button
+                  variant="glass"
+                  size="icon-sm"
+                  shape="round"
+                  aria-label={t("closePreview")}
+                  className="absolute top-2 right-2"
+                >
+                  <X className="size-4" />
+                </Button>
               </DialogClose>
             </div>
           )}

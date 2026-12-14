@@ -145,11 +145,10 @@ export default function UploadHistory() {
                 </Button>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="danger-ghost"
                   size="icon-sm"
                   onClick={() => handleRemove(item.code)}
                   aria-label={t("remove")}
-                  className="hover:bg-destructive-soft hover:text-destructive"
                 >
                   <Trash2 />
                 </Button>

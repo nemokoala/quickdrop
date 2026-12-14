@@ -95,9 +95,10 @@ export default function DownloadPageClient({
                 </Button>
               </div>
               <Textarea
+                variant="code"
                 readOnly
                 value={text.content}
-                className="min-h-72 font-mono text-sm"
+                size="3xl"
               />
             </>
           ) : (

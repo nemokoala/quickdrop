@@ -61,6 +61,7 @@
     "maxDuration": "3 hours",
     "uploading": "Uploading...",
     "upload": "Upload",
+    "closePreview": "Close preview",
     "previewTitle": "Image preview",
     "previewAlt": "Preview",
     "remove": "Remove {name}"

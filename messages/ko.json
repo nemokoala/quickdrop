@@ -61,6 +61,7 @@
     "maxDuration": "3시간",
     "uploading": "업로드 중...",
     "upload": "업로드",
+    "closePreview": "미리보기 닫기",
     "previewTitle": "이미지 미리보기",
     "previewAlt": "미리보기",
     "remove": "{name} 제거"
