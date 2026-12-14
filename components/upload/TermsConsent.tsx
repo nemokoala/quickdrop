@@ -100,8 +100,10 @@ export default function TermsConsent({
         open={openModal !== null}
         onOpenChange={(open) => !open && setOpenModal(null)}
       >
-        <DialogContent className="max-w-2xl px-2 py-8 sm:max-w-2xl sm:px-4">
-          {openModal && <LegalModalContent type={openModal} />}
+        <DialogContent variant="flush" className="max-w-2xl sm:max-w-2xl">
+          <div className="px-2 py-8 sm:px-4">
+            {openModal && <LegalModalContent type={openModal} />}
+          </div>
         </DialogContent>
       </Dialog>
     </>

@@ -98,13 +98,14 @@ export default function TextUploadForm({
           </span>
         </div>
         <Textarea
+          variant="code"
           id="text-content"
           value={content}
           onChange={(event) => onContentChange(event.target.value)}
           placeholder={t("contentPlaceholder")}
           disabled={isUploading}
           aria-invalid={isTooLarge || undefined}
-          className="min-h-56 font-mono text-sm"
+          className="min-h-56"
         />
       </div>
 
