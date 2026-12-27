@@ -12,6 +12,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 빌드와 PM2가 서버의 시스템 Node(/usr/bin/node) 하나를 같이 쓴다.
+      - name: Check Node.js
+        run: |
+          command -v node
+          node -e 'if (process.versions.node.split(".")[0] !== "24") { console.error("Node 24 required, got " + process.version); process.exit(1); }'
+
       - name: Load env file
         run: cp ~/.env.quickdrop .env.production
 
